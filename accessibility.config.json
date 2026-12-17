@@ -10,14 +10,14 @@
       "component": "[role=dialog]",
       "opener": "Open drawer",
       "stories": {
-        "drawer--footer-loop": { "skip": "Opens only after its own start button, so nothing is on screen to check." },
-        "drawer--not-dismissible": { "escape": false }
+        "drawer--footer-loop": {
+          "skip": "Opens only after its own start button, so nothing is on screen to check."
+        },
+        "drawer--not-dismissible": {
+          "escape": false
+        }
       },
       "triage": {
-        "focus-on-screen": {
-          "owner": "demo",
-          "note": "The non-modal sheet in this story opens nearly full height with no background, so it sits over the button that opened it and the button still has focus behind it. Fix: cap the story's sheet below the button."
-        },
         "keyboard-scroll": {
           "owner": "package",
           "note": "Drawer.Scrollable never takes focus, so the arrow keys go to the drawer and not the list. Fix: make the scroll area focusable (tabindex=\"0\" with a name) when its content overflows and holds nothing focusable."
@@ -39,8 +39,14 @@
           "owner": "demo",
           "note": "These stories give the drawer no background color, so its text sits on the dimmed page. The package ships without a surface color on purpose."
         },
-        "region": { "owner": "demo", "note": "Demo text outside a landmark." },
-        "landmark-one-main": { "owner": "demo", "note": "The demo page has no main landmark." }
+        "region": {
+          "owner": "demo",
+          "note": "Demo text outside a landmark."
+        },
+        "landmark-one-main": {
+          "owner": "demo",
+          "note": "The demo page has no main landmark."
+        }
       }
     },
     {

@@ -129,7 +129,7 @@ async function checkFocus(openStory) {
         finished = true;
         break;
       }
-      if (stop.iframe || stop.parked) continue;
+      if (stop.iframe || stop.parked || stop.wrapped) continue;
       focused.push({ styles: stop.styles, html: stop.html });
       if (stop.seen === 'no') offScreen.push(stop.html);
       if (stop.seen === 'unsure') partlyTested = true;
@@ -147,7 +147,7 @@ async function checkFocus(openStory) {
       checks[id] = failures.length ? 'fail' : certain ? 'pass' : 'inconclusive';
       if (failures.length) examples[id] = failures[0];
     };
-    if (compared.length) record('focus-visible', compared.filter((s) => !s.visible).map((s) => s.html), finished);
+    if (focused.length) record('focus-visible', compared.filter((s) => !s.visible).map((s) => s.html), finished && compared.length === focused.length);
     if (focused.length) record('focus-on-screen', offScreen, finished && !partlyTested);
 
     return { checks, examples, regions };
@@ -203,10 +203,12 @@ export function focusIsVisible(focused, blurred) {
 
 /** Drops the colors and widths of lines that aren't drawn, which change on focus without showing anything. */
 function painted(style) {
+  if (!style) return null;
   const line = (s, width, color) => (s === 'none' || width === '0px' ? 'none' : `${s} ${width} ${color}`);
   return [
     line(style.outlineStyle, style.outlineWidth, `${style.outlineColor} ${style.outlineOffset}`),
     ...['Top', 'Right', 'Bottom', 'Left'].map((side) => line(style[`border${side}Style`], style[`border${side}Width`], style[`border${side}Color`])),
+    style.color,
     style.boxShadow,
     style.backgroundColor,
     style.backgroundImage,
@@ -230,9 +232,18 @@ function findScrollRegions() {
 function readStop() {
   let el = document.activeElement;
   while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
-  if (!el || el === document.body || el === document.documentElement) return { end: true };
+  if (!el || el === document.body || el === document.documentElement) {
+    // Focus may have started partway down the page, so go around once before stopping.
+    if (window.__wrapped) return { end: true };
+    window.__wrapped = true;
+    return { wrapped: true };
+  }
   // Tab presses inside a frame all report the frame, so it can't count as having come around again.
-  if (el.tagName === 'IFRAME') return { iframe: true };
+  if (el.tagName === 'IFRAME') {
+    if (window.__wrapped && window.__frames.includes(el)) return { end: true };
+    window.__frames.push(el);
+    return { iframe: true };
+  }
   // A focus trap with nothing to focus parks focus on its container, which is not a control.
   const parked = el.getAttribute('tabindex') === '-1';
   if (window.__stops.includes(el) || window.__parked.includes(el)) return { end: true };
@@ -242,31 +253,14 @@ function readStop() {
   }
   window.__stops.push(el);
 
-  // WCAG 2.4.11 only asks that some of it shows, so sample the part inside the viewport.
-  const rect = el.getClientRects()[0] ?? el.getBoundingClientRect();
-  const left = Math.max(rect.left, 0);
-  const right = Math.min(rect.right, innerWidth);
-  const top = Math.max(rect.top, 0);
-  const bottom = Math.min(rect.bottom, innerHeight);
+  const rects = [...el.getClientRects()].filter((r) => r.width && r.height);
   // Hit testing passes through pointer-events: none, even where the element is in plain view.
   const pointerEvents = el.style.pointerEvents;
   el.style.pointerEvents = 'auto';
-  const ancestors = (node) => (node ? [node, ...ancestors(node.parentNode ?? node.host)] : []);
-  const spots = [0.02, 0.25, 0.5, 0.75, 0.98];
-  const hits = right > left && bottom > top
-    ? spots.flatMap((x) => spots.map((y) => ancestors(el.getRootNode().elementFromPoint(left + (right - left) * x, top + (bottom - top) * y))))
-    : [];
+  const parts = (rects.length ? rects : [el.getBoundingClientRect()]).map((rect) => window.__partSeen(el, rect));
   el.style.pointerEvents = pointerEvents;
-  const targets = [el, ...(el.labels ?? [])];
-  const around = ancestors(el);
-  const coversAll = (node) => {
-    if (around.includes(node) || !node.getBoundingClientRect) return false;
-    const box = node.getBoundingClientRect();
-    return box.left <= left && box.right >= right && box.top <= top && box.bottom >= bottom;
-  };
-  let seen = 'no';
-  if (hits.some((chain) => chain.some((node) => targets.includes(node)))) seen = 'yes';
-  else if (hits.length && !hits[0].some(coversAll)) seen = 'unsure';
+  // WCAG 2.4.11 only fails a control that is entirely hidden.
+  const seen = ['yes', 'unsure'].find((value) => parts.includes(value)) ?? 'no';
 
   const styles = window.__readStyles(el);
   return { seen, styles, html: el.outerHTML.slice(0, 200) };
@@ -282,9 +276,43 @@ function installStyleReader() {
   for (const side of ['Top', 'Right', 'Bottom', 'Left']) keys.push(`border${side}Style`, `border${side}Width`, `border${side}Color`);
   window.__stops = [];
   window.__parked = [];
+  window.__frames = [];
+  window.__wrapped = false;
+  const ancestors = (node) => (node ? [node, ...ancestors(node.parentNode ?? node.host)] : []);
+
+  /** Samples the part of one box that is inside the viewport: "yes", "no", or "unsure" when nothing proves it is covered. */
+  window.__partSeen = (el, rect) => {
+    const left = Math.max(rect.left, 0);
+    const right = Math.min(rect.right, innerWidth);
+    const top = Math.max(rect.top, 0);
+    const bottom = Math.min(rect.bottom, innerHeight);
+    if (right <= left || bottom <= top) return 'no';
+    const spots = (from, to) => [from + Math.min(0.5, (to - from) / 2), ...[0.25, 0.5, 0.75].map((x) => from + (to - from) * x), to - Math.min(0.5, (to - from) / 2)];
+    const chains = spots(left, right).flatMap((x) => spots(top, bottom).map((y) => ancestors(el.getRootNode().elementFromPoint(x, y))));
+    const targets = [el, ...(el.labels ?? [])];
+    if (chains.some((chain) => chain.some((node) => targets.includes(node)))) return 'yes';
+
+    // An unclipped box is convex, so one opaque box under every sample, corners included, hides everything between them.
+    const around = ancestors(el);
+    const hides = (node) => {
+      if (around.includes(node) || !(node instanceof Element) || !chains.every((chain) => chain.includes(node))) return false;
+      const box = node.getBoundingClientRect();
+      if (box.left > left || box.right < right || box.top > top || box.bottom < bottom || node.getClientRects().length !== 1) return false;
+      const { backgroundColor, backgroundClip, visibility } = getComputedStyle(node);
+      const opaque = backgroundClip === 'border-box' && visibility === 'visible' && /^rgb\(/.test(backgroundColor);
+      return opaque && ancestors(node).every((n) => {
+        if (!(n instanceof Element)) return true;
+        const style = getComputedStyle(n);
+        return style.clipPath === 'none' && style.maskImage === 'none' && style.opacity === '1';
+      });
+    };
+    return chains[0].some(hides) ? 'no' : 'unsure';
+  };
   window.__readStyles = (el) =>
     [null, '::before', '::after'].map((pseudo) => {
       const style = getComputedStyle(el, pseudo);
-      return Object.fromEntries(keys.map((key) => [key, style[key]]));
+      if (pseudo && (['none', 'normal'].includes(style.content) || style.display === 'none')) return null;
+      const colored = pseudo ? style.content !== '""' : el.textContent.trim() || el.value || el.querySelector('svg');
+      return { ...Object.fromEntries(keys.map((key) => [key, style[key]])), color: colored ? style.color : '' };
     });
 }

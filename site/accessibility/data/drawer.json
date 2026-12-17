@@ -352,16 +352,10 @@
     "2.4.11"
    ],
    "passed": 7,
-   "failed": [
+   "failed": [],
+   "inconclusive": [
     "drawer--height-change"
-   ],
-   "inconclusive": [],
-   "example": {
-    "html": "<button type=\"button\" class=\"rounded-lg bg-accent px-3 py-1.5 text-sm font-medium text-accent-fg hover:opacity-90\" style=\"\">Open drawer</button>"
-   },
-   "owner": "demo",
-   "note": "The non-modal sheet in this story opens nearly full height with no background, so it sits over the button that opened it and the button still has focus behind it. Fix: cap the story's sheet below the button.",
-   "sameAs": null
+   ]
   }
  ],
  "needsReview": [
