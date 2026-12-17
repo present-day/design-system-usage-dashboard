@@ -1,0 +1,366 @@
+{
+ "name": "@present-day/device",
+ "version": "0.2.3",
+ "storybook": "https://present-day.github.io/device/",
+ "source": "https://github.com/present-day/device",
+ "scannedAt": "2026-12-17",
+ "tools": {
+  "axe": "4.14.1",
+  "browser": "chromium 160.0.8195.19"
+ },
+ "viewports": [
+  "phone",
+  "desktop"
+ ],
+ "schemes": [
+  "light",
+  "dark"
+ ],
+ "stories": [
+  {
+   "id": "device--screenshot",
+   "name": "Screenshot"
+  },
+  {
+   "id": "device--embedded-page",
+   "name": "Embedded Page"
+  },
+  {
+   "id": "device--fallback",
+   "name": "Fallback"
+  },
+  {
+   "id": "device--children",
+   "name": "Children"
+  },
+  {
+   "id": "device--tablet",
+   "name": "Tablet"
+  },
+  {
+   "id": "device--max-height",
+   "name": "Max height (40vh)"
+  },
+  {
+   "id": "device--static-html",
+   "name": "Static HTML"
+  },
+  {
+   "id": "device--sheet-page",
+   "name": "Sheet Page"
+  },
+  {
+   "id": "device--safe-area-modes",
+   "name": "Safe Area Modes"
+  },
+  {
+   "id": "device--i-phone-expose",
+   "name": "I Phone Expose"
+  },
+  {
+   "id": "device--i-phone-reserve",
+   "name": "I Phone Reserve"
+  },
+  {
+   "id": "device--i-phone-light-status-bar",
+   "name": "I Phone Light Status Bar"
+  },
+  {
+   "id": "device--pixel-expose",
+   "name": "Pixel Expose"
+  },
+  {
+   "id": "device--pixel-reserve",
+   "name": "Pixel Reserve"
+  },
+  {
+   "id": "device--i-phone-iframe-expose",
+   "name": "I Phone Iframe Expose"
+  },
+  {
+   "id": "device--pixel-iframe-expose",
+   "name": "Pixel Iframe Expose"
+  },
+  {
+   "id": "device--pixel-screenshot",
+   "name": "Pixel Screenshot"
+  }
+ ],
+ "skipped": [],
+ "violations": [
+  {
+   "id": "landmark-one-main",
+   "title": "Document should have one main landmark",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "device--screenshot",
+    "device--embedded-page",
+    "device--fallback",
+    "device--children",
+    "device--tablet",
+    "device--max-height",
+    "device--static-html",
+    "device--safe-area-modes",
+    "device--i-phone-expose",
+    "device--i-phone-reserve",
+    "device--i-phone-light-status-bar",
+    "device--pixel-expose",
+    "device--pixel-reserve",
+    "device--pixel-screenshot"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<html lang=\"en\">",
+    "message": "Document does not have a main landmark"
+   },
+   "owner": "demo",
+   "note": "The demo page has no main landmark. Wrapping the stories in a main element would fix it.",
+   "sameAs": null
+  },
+  {
+   "id": "page-has-heading-one",
+   "title": "Page should contain a level-one heading",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "device--screenshot",
+    "device--embedded-page",
+    "device--fallback",
+    "device--children",
+    "device--tablet",
+    "device--max-height",
+    "device--static-html",
+    "device--safe-area-modes",
+    "device--i-phone-expose",
+    "device--i-phone-reserve",
+    "device--i-phone-light-status-bar",
+    "device--pixel-expose",
+    "device--pixel-reserve",
+    "device--pixel-screenshot"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<html lang=\"en\">",
+    "message": "Page must have a level-one heading"
+   },
+   "owner": "demo",
+   "note": "The demo page has no level-one heading. Adding one to the story wrapper would fix it.",
+   "sameAs": null
+  },
+  {
+   "id": "region",
+   "title": "All page content should be contained by landmarks",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "device--screenshot",
+    "device--fallback",
+    "device--children",
+    "device--tablet",
+    "device--max-height",
+    "device--static-html",
+    "device--safe-area-modes",
+    "device--pixel-screenshot"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<img alt=\"A list of nearby pla...\" loading=\"lazy\" decoding=\"async\" class=\"pd-device-fill\" src=\"data:image/svg+xml;u...\">",
+    "message": "Some page content is not contained by landmarks"
+   },
+   "owner": "demo",
+   "note": "The demo content sits outside any landmark. Wrapping the stories in a main element would fix it.",
+   "sameAs": null
+  },
+  {
+   "id": "landmark-no-duplicate-banner",
+   "title": "Document should not have more than one banner landmark",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-banner?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "device--safe-area-modes"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<header style=\"padding: 12px 20px; font: 800 28px system-ui, sans-serif; border-bottom: 1px solid rgba(255, 255, 255, 0.25);\">Nearby</header>",
+    "message": "Document has more than one banner landmark"
+   },
+   "owner": "demo",
+   "note": "The safe-area story renders several demo screens, each with its own header element, on one page. Using div elements in the sample screens would fix it.",
+   "sameAs": null
+  },
+  {
+   "id": "landmark-no-duplicate-contentinfo",
+   "title": "Document should not have more than one contentinfo landmark",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-contentinfo?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "device--safe-area-modes"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<footer style=\"margin: 0px 12px 12px; padding: 16px 20px; border-radius: 20px; background: rgb(255, 255, 255); color: rgb(15, 21, 18); font-weight: 600;\">The sheet stops above the home bar</footer>",
+    "message": "Document has more than one contentinfo landmark"
+   },
+   "owner": "demo",
+   "note": "The safe-area story renders several demo screens, each with its own footer element, on one page. Using div elements in the sample screens would fix it.",
+   "sameAs": null
+  },
+  {
+   "id": "landmark-unique",
+   "title": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "device--safe-area-modes"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<header style=\"padding: 12px 20px; font: 800 28px system-ui, sans-serif; border-bottom: 1px solid rgba(255, 255, 255, 0.25);\">Nearby</header>",
+    "message": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+   },
+   "owner": "demo",
+   "note": "The repeated headers and footers in the sample screens have no names to tell them apart. Using div elements there would fix it.",
+   "sameAs": null
+  }
+ ],
+ "keyboard": [
+  {
+   "id": "focus-enters",
+   "title": "Focus moves into the dialog when it opens",
+   "failure": "Focus stays behind the dialog when it opens",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-stays",
+   "title": "Tab stays inside while a modal dialog is open",
+   "failure": "Tab leaves a modal dialog while it is open",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "escape",
+   "title": "Escape closes it",
+   "failure": "Escape does not close it",
+   "criteria": [],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-returns",
+   "title": "Focus returns to the button that opened it",
+   "failure": "Focus is lost when it closes",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "keyboard-scroll",
+   "title": "Long content can be scrolled with the keyboard",
+   "failure": "Long content cannot be scrolled with the keyboard",
+   "criteria": [
+    "2.1.1"
+   ],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "arrow-keys-stay-open",
+   "title": "Reading with the arrow keys keeps it open",
+   "failure": "Pressing an arrow key can close it",
+   "criteria": [],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-visible",
+   "title": "Keyboard focus is visible",
+   "failure": "Keyboard focus is invisible on some controls",
+   "criteria": [
+    "2.4.7"
+   ],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-on-screen",
+   "title": "The focused control is on screen",
+   "failure": "The focused control is off screen or covered",
+   "criteria": [
+    "2.4.11"
+   ],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  }
+ ],
+ "needsReview": [
+  "bypass",
+  "color-contrast",
+  "frame-tested"
+ ]
+}

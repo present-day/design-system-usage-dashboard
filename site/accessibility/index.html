@@ -128,7 +128,7 @@ function render(report) {
   const groups = [
     ['package', 'In the package', 'These reach everyone who installs it.'],
     ['unreviewed', 'Not reviewed yet', 'A person still has to work out the cause.'],
-    ['demo', 'In the demo pages', 'These are in the Storybook examples, not in the published code.'],
+    ['demo', 'In the demo pages', 'These are in the demo pages, not in the published code.'],
   ].map(([owner, title, intro]) => ({ title, intro, list: all.filter((f) => f.item.owner === owner), owner }));
   const count = (owner) => groups.find((g) => g.owner === owner).list.length;
 
@@ -138,7 +138,7 @@ function render(report) {
 
   const ran = report.keyboard.filter((k) => k.passed || k.failed.length || k.inconclusive?.length);
   const summary = all.length
-    ? `${plural(count('package'), 'problem')} in the package and ${count('demo')} in its demo pages, across ${plural(report.stories.length, 'example')}.${count('unreviewed') ? ` ${count('unreviewed')} not reviewed yet.` : ''}`
+    ? `${count('package') ? `${plural(count('package'), 'problem')} in the package and ${count('demo')}` : `No problems in the package, and ${count('demo')}`} in its demo pages, across ${plural(report.stories.length, 'example')}.${count('unreviewed') ? ` ${count('unreviewed')} not reviewed yet.` : ''}`
     : `No problems found by these checks across ${plural(report.stories.length, 'example')}.`;
 
   const sections = [el('p', { className: 'summary' }, summary)];

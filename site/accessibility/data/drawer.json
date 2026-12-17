@@ -332,6 +332,30 @@
    "owner": "package",
    "note": "The drawer moves by native scrolling, so Up and Page Up scroll it toward closed. At the lowest stop, one press dismisses it. Fix: stop arrow keys at the lowest stop and leave dismissal to Escape.",
    "sameAs": null
+  },
+  {
+   "id": "focus-visible",
+   "title": "Keyboard focus is visible",
+   "failure": "Keyboard focus is invisible on some controls",
+   "criteria": [
+    "2.4.7"
+   ],
+   "passed": 8,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-on-screen",
+   "title": "The focused control is on screen",
+   "failure": "The focused control is off screen or covered",
+   "criteria": [
+    "2.4.11"
+   ],
+   "passed": 7,
+   "failed": [],
+   "inconclusive": [
+    "drawer--height-change"
+   ]
   }
  ],
  "needsReview": [

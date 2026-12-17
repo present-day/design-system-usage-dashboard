@@ -6,11 +6,16 @@
       "storybook": "https://present-day.github.io/drawer/",
       "packageJson": "https://raw.githubusercontent.com/present-day/drawer/main/package.json",
       "source": "https://github.com/present-day/drawer",
+      "kind": "dialog",
       "component": "[role=dialog]",
       "opener": "Open drawer",
       "stories": {
-        "drawer--footer-loop": { "skip": "Opens only after its own start button, so nothing is on screen to check." },
-        "drawer--not-dismissible": { "escape": false }
+        "drawer--footer-loop": {
+          "skip": "Opens only after its own start button, so nothing is on screen to check."
+        },
+        "drawer--not-dismissible": {
+          "escape": false
+        }
       },
       "triage": {
         "keyboard-scroll": {
@@ -34,8 +39,178 @@
           "owner": "demo",
           "note": "These stories give the drawer no background color, so its text sits on the dimmed page. The package ships without a surface color on purpose."
         },
-        "region": { "owner": "demo", "note": "Demo text outside a landmark." },
-        "landmark-one-main": { "owner": "demo", "note": "The demo page has no main landmark." }
+        "region": {
+          "owner": "demo",
+          "note": "Demo text outside a landmark."
+        },
+        "landmark-one-main": {
+          "owner": "demo",
+          "note": "The demo page has no main landmark."
+        }
+      }
+    },
+    {
+      "id": "carousel",
+      "name": "@present-day/carousel",
+      "storybook": "https://present-day.github.io/carousel/",
+      "packageJson": "https://raw.githubusercontent.com/present-day/carousel/main/package.json",
+      "source": "https://github.com/present-day/carousel",
+      "triage": {
+        "scrollable-region-focusable": {
+          "owner": "package",
+          "note": "The carousel track scrolls but has no tabindex. Chrome makes it focusable on its own, but not every browser does (Safari is one), and not every carousel has buttons or markers. Fix: give the track tabindex=\"0\" and a name when it overflows and holds nothing focusable."
+        },
+        "color-contrast": {
+          "owner": "demo",
+          "note": "The demo background is only as wide as the viewport, so captions that overflow to the right land on white in dark mode. Fix: let the demo surface grow with its content (min-inline-size: max-content)."
+        },
+        "landmark-one-main": {
+          "owner": "demo",
+          "note": "The demo page has no main landmark. Wrapping the stories in a main element would fix it."
+        },
+        "page-has-heading-one": {
+          "owner": "demo",
+          "note": "The demo page has no level-one heading. Adding one to the story wrapper would fix it."
+        },
+        "region": {
+          "owner": "demo",
+          "note": "The demo content sits outside any landmark. Wrapping the stories in a main element would fix it."
+        }
+      }
+    },
+    {
+      "id": "scroll-area",
+      "name": "@present-day/scroll-area",
+      "storybook": "https://present-day.github.io/scroll-area/",
+      "packageJson": "https://raw.githubusercontent.com/present-day/scroll-area/main/package.json",
+      "source": "https://github.com/present-day/scroll-area",
+      "triage": {
+        "scrollable-region-focusable": {
+          "owner": "package",
+          "note": "The Radix version's viewport scrolls but has no tabindex, unlike the Base UI one. Chrome makes it focusable on its own, but not every browser does (Safari is one). Fix: add tabindex=\"0\" and a name when the content overflows and holds nothing focusable."
+        },
+        "color-contrast": {
+          "owner": "demo",
+          "note": "The demo fades its small text with opacity, to just under 4.5:1. Its captions also land on white in dark mode, because the demo background is only as wide as the viewport. Fix: raise the opacity and let the surface grow with its content."
+        },
+        "landmark-one-main": {
+          "owner": "demo",
+          "note": "The demo page has no main landmark. Wrapping the stories in a main element would fix it."
+        },
+        "page-has-heading-one": {
+          "owner": "demo",
+          "note": "The demo page has no level-one heading. Adding one to the story wrapper would fix it."
+        },
+        "region": {
+          "owner": "demo",
+          "note": "The demo content sits outside any landmark. Wrapping the stories in a main element would fix it."
+        }
+      }
+    },
+    {
+      "id": "reveal-row",
+      "name": "@present-day/reveal-row",
+      "storybook": "https://present-day.github.io/reveal-row/",
+      "packageJson": "https://raw.githubusercontent.com/present-day/reveal-row/main/package.json",
+      "source": "https://github.com/present-day/reveal-row",
+      "triage": {
+        "color-contrast": {
+          "owner": "demo",
+          "note": "The stories use zinc-500 text on off-white and near-black, just under 4.5:1. In the overview, captions also overflow past the dark background onto white. Fix: use a stronger gray and let the demo surface grow with its content."
+        },
+        "landmark-one-main": {
+          "owner": "demo",
+          "note": "The demo page has no main landmark. Wrapping the stories in a main element would fix it."
+        },
+        "page-has-heading-one": {
+          "owner": "demo",
+          "note": "The demo page has no level-one heading. Adding one to the story wrapper would fix it."
+        },
+        "region": {
+          "owner": "demo",
+          "note": "The demo content sits outside any landmark. Wrapping the stories in a main element would fix it."
+        }
+      }
+    },
+    {
+      "id": "animated-number",
+      "name": "@present-day/animated-number",
+      "storybook": "https://present-day.github.io/animated-number/",
+      "packageJson": "https://raw.githubusercontent.com/present-day/animated-number/main/package.json",
+      "source": "https://github.com/present-day/animated-number",
+      "triage": {
+        "color-contrast": {
+          "owner": "demo",
+          "note": "The demo labels are faded to 60% opacity, which is too faint on white and on the blue and red score cards. Raising the opacity would fix it."
+        },
+        "landmark-one-main": {
+          "owner": "demo",
+          "note": "The demo page has no main landmark. Wrapping the stories in a main element would fix it."
+        },
+        "page-has-heading-one": {
+          "owner": "demo",
+          "note": "The demo page has no level-one heading. Adding one to the story wrapper would fix it."
+        },
+        "region": {
+          "owner": "demo",
+          "note": "The demo content sits outside any landmark. Wrapping the stories in a main element would fix it."
+        }
+      }
+    },
+    {
+      "id": "device",
+      "name": "@present-day/device",
+      "storybook": "https://present-day.github.io/device/",
+      "packageJson": "https://raw.githubusercontent.com/present-day/device/main/package.json",
+      "source": "https://github.com/present-day/device",
+      "triage": {
+        "landmark-one-main": {
+          "owner": "demo",
+          "note": "The demo page has no main landmark. Wrapping the stories in a main element would fix it."
+        },
+        "page-has-heading-one": {
+          "owner": "demo",
+          "note": "The demo page has no level-one heading. Adding one to the story wrapper would fix it."
+        },
+        "region": {
+          "owner": "demo",
+          "note": "The demo content sits outside any landmark. Wrapping the stories in a main element would fix it."
+        },
+        "landmark-no-duplicate-banner": {
+          "owner": "demo",
+          "note": "The safe-area story renders several demo screens, each with its own header element, on one page. Using div elements in the sample screens would fix it."
+        },
+        "landmark-no-duplicate-contentinfo": {
+          "owner": "demo",
+          "note": "The safe-area story renders several demo screens, each with its own footer element, on one page. Using div elements in the sample screens would fix it."
+        },
+        "landmark-unique": {
+          "owner": "demo",
+          "note": "The repeated headers and footers in the sample screens have no names to tell them apart. Using div elements there would fix it."
+        }
+      }
+    },
+    {
+      "id": "buzz",
+      "name": "@present-day/buzz",
+      "pages": [
+        {
+          "id": "playground",
+          "name": "Playground",
+          "url": "https://present-day.github.io/buzz/"
+        }
+      ],
+      "packageJson": "https://raw.githubusercontent.com/present-day/buzz/main/package.json",
+      "source": "https://github.com/present-day/buzz",
+      "triage": {
+        "landmark-one-main": {
+          "owner": "demo",
+          "note": "The playground page has no main landmark. Wrapping its content in a main element would fix it."
+        },
+        "region": {
+          "owner": "demo",
+          "note": "The playground content sits outside any landmark. Wrapping it in a main element would fix it."
+        }
       }
     }
   ]

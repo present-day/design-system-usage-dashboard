@@ -1,0 +1,277 @@
+{
+ "name": "@present-day/animated-number",
+ "version": "0.1.0",
+ "storybook": "https://present-day.github.io/animated-number/",
+ "source": "https://github.com/present-day/animated-number",
+ "scannedAt": "2026-12-17",
+ "tools": {
+  "axe": "4.14.1",
+  "browser": "chromium 160.0.8195.19"
+ },
+ "viewports": [
+  "phone",
+  "desktop"
+ ],
+ "schemes": [
+  "light",
+  "dark"
+ ],
+ "stories": [
+  {
+   "id": "animatednumber--fade",
+   "name": "Fade"
+  },
+  {
+   "id": "animatednumber--roll",
+   "name": "Roll"
+  },
+  {
+   "id": "animatednumber--flip",
+   "name": "Flip"
+  },
+  {
+   "id": "animatednumber--variants",
+   "name": "Variants"
+  },
+  {
+   "id": "animatednumber--hero",
+   "name": "Hero"
+  },
+  {
+   "id": "animatednumber--dark-and-light",
+   "name": "Dark And Light"
+  },
+  {
+   "id": "animatednumber--fit",
+   "name": "Fit"
+  },
+  {
+   "id": "animatednumber--reduced-motion",
+   "name": "Reduced Motion"
+  },
+  {
+   "id": "animatednumber--scoreboard",
+   "name": "Scoreboard"
+  }
+ ],
+ "skipped": [],
+ "violations": [
+  {
+   "id": "color-contrast",
+   "title": "Elements must meet minimum color contrast ratio thresholds",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+   "impact": "serious",
+   "criteria": [
+    "1.4.3"
+   ],
+   "stories": [
+    "animatednumber--variants",
+    "animatednumber--scoreboard"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<span class=\"demo-label\">fade</span>",
+    "message": "Element has insufficient color contrast of 4.46 (foreground color: #777779, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   "owner": "demo",
+   "note": "The demo labels are faded to 60% opacity, which is too faint on white and on the blue and red score cards. Raising the opacity would fix it.",
+   "sameAs": null
+  },
+  {
+   "id": "landmark-one-main",
+   "title": "Document should have one main landmark",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "animatednumber--fade",
+    "animatednumber--roll",
+    "animatednumber--flip",
+    "animatednumber--variants",
+    "animatednumber--hero",
+    "animatednumber--dark-and-light",
+    "animatednumber--fit",
+    "animatednumber--reduced-motion",
+    "animatednumber--scoreboard"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<html lang=\"en\">",
+    "message": "Document does not have a main landmark"
+   },
+   "owner": "demo",
+   "note": "The demo page has no main landmark. Wrapping the stories in a main element would fix it.",
+   "sameAs": null
+  },
+  {
+   "id": "page-has-heading-one",
+   "title": "Page should contain a level-one heading",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "animatednumber--fade",
+    "animatednumber--roll",
+    "animatednumber--flip",
+    "animatednumber--variants",
+    "animatednumber--hero",
+    "animatednumber--dark-and-light",
+    "animatednumber--fit",
+    "animatednumber--reduced-motion",
+    "animatednumber--scoreboard"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<html lang=\"en\">",
+    "message": "Page must have a level-one heading"
+   },
+   "owner": "demo",
+   "note": "The demo page has no level-one heading. Adding one to the story wrapper would fix it.",
+   "sameAs": null
+  },
+  {
+   "id": "region",
+   "title": "All page content should be contained by landmarks",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "animatednumber--fade",
+    "animatednumber--roll",
+    "animatednumber--flip",
+    "animatednumber--variants",
+    "animatednumber--hero",
+    "animatednumber--dark-and-light",
+    "animatednumber--fit",
+    "animatednumber--reduced-motion",
+    "animatednumber--scoreboard"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<span class=\"an-sr-only\">11</span>",
+    "message": "Some page content is not contained by landmarks"
+   },
+   "owner": "demo",
+   "note": "The demo content sits outside any landmark. Wrapping the stories in a main element would fix it.",
+   "sameAs": null
+  }
+ ],
+ "keyboard": [
+  {
+   "id": "focus-enters",
+   "title": "Focus moves into the dialog when it opens",
+   "failure": "Focus stays behind the dialog when it opens",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-stays",
+   "title": "Tab stays inside while a modal dialog is open",
+   "failure": "Tab leaves a modal dialog while it is open",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "escape",
+   "title": "Escape closes it",
+   "failure": "Escape does not close it",
+   "criteria": [],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-returns",
+   "title": "Focus returns to the button that opened it",
+   "failure": "Focus is lost when it closes",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "keyboard-scroll",
+   "title": "Long content can be scrolled with the keyboard",
+   "failure": "Long content cannot be scrolled with the keyboard",
+   "criteria": [
+    "2.1.1"
+   ],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "arrow-keys-stay-open",
+   "title": "Reading with the arrow keys keeps it open",
+   "failure": "Pressing an arrow key can close it",
+   "criteria": [],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-visible",
+   "title": "Keyboard focus is visible",
+   "failure": "Keyboard focus is invisible on some controls",
+   "criteria": [
+    "2.4.7"
+   ],
+   "passed": 1,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-on-screen",
+   "title": "The focused control is on screen",
+   "failure": "The focused control is off screen or covered",
+   "criteria": [
+    "2.4.11"
+   ],
+   "passed": 1,
+   "failed": [],
+   "inconclusive": []
+  }
+ ],
+ "needsReview": [
+  "bypass",
+  "color-contrast"
+ ]
+}

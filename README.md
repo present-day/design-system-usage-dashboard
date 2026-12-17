@@ -86,7 +86,7 @@ Analytics exports name your teams, people's drafts and files. If the repository 
 `npm run accessibility` checks the coded side of a design system. It opens every story in a published Storybook, then writes a report to `site/accessibility/`. [See the report for our own drawer](https://present-day.github.io/design-system-usage-dashboard/accessibility/).
 
 - **Automated rules:** [axe-core](https://github.com/dequelabs/axe-core) runs on each story at phone and desktop size, in light and dark mode, against WCAG 2.2 A and AA plus good-practice rules.
-- **Keyboard:** a script presses real keys in each dialog story. It checks that focus moves in, stays in and returns, that Escape closes the dialog, and that long content scrolls.
+- **Keyboard:** a script presses real keys in each story. It checks that every scroll region scrolls, that focus is visible, and that the focused control isn't hidden. Systems with `"kind": "dialog"` also get checks that focus moves in, stays in and returns, and that Escape closes the dialog. A result it can't settle is reported as "Not certain".
 
 Set up `accessibility.config.json` with each library's Storybook URL, then:
 

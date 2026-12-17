@@ -1,0 +1,311 @@
+{
+ "name": "@present-day/carousel",
+ "version": "0.0.4",
+ "storybook": "https://present-day.github.io/carousel/",
+ "source": "https://github.com/present-day/carousel",
+ "scannedAt": "2026-12-17",
+ "tools": {
+  "axe": "4.14.1",
+  "browser": "chromium 160.0.8195.19"
+ },
+ "viewports": [
+  "phone",
+  "desktop"
+ ],
+ "schemes": [
+  "light",
+  "dark"
+ ],
+ "stories": [
+  {
+   "id": "carousel--playground",
+   "name": "Playground"
+  },
+  {
+   "id": "carousel--horizontal",
+   "name": "Horizontal"
+  },
+  {
+   "id": "carousel--two-per-page-centered",
+   "name": "Two Per Page Centered"
+  },
+  {
+   "id": "carousel--vertical",
+   "name": "Vertical"
+  },
+  {
+   "id": "carousel--default-slide",
+   "name": "Default Slide"
+  },
+  {
+   "id": "carousel--single-slide",
+   "name": "Single Slide"
+  },
+  {
+   "id": "carousel--controlled",
+   "name": "Controlled"
+  },
+  {
+   "id": "carousel--custom-markers",
+   "name": "Custom Markers"
+  },
+  {
+   "id": "carousel--overview",
+   "name": "Overview"
+  }
+ ],
+ "skipped": [],
+ "violations": [
+  {
+   "id": "scrollable-region-focusable",
+   "title": "Scrollable region must have keyboard access",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
+   "impact": "serious",
+   "criteria": [
+    "2.1.1",
+    "2.1.3"
+   ],
+   "stories": [
+    "carousel--playground",
+    "carousel--horizontal",
+    "carousel--two-per-page-centered",
+    "carousel--vertical",
+    "carousel--default-slide",
+    "carousel--controlled",
+    "carousel--custom-markers",
+    "carousel--overview"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<div data-orientation=\"horizontal\" style=\"position: relative; display: flex; flex-direction: row; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width:",
+    "message": "Element should have focusable content"
+   },
+   "owner": "package",
+   "note": "The carousel track scrolls but has no tabindex. Chrome makes it focusable on its own, but not every browser does (Safari is one), and not every carousel has buttons or markers. Fix: give the track tabindex=\"0\" and a name when it overflows and holds nothing focusable.",
+   "sameAs": null
+  },
+  {
+   "id": "color-contrast",
+   "title": "Elements must meet minimum color contrast ratio thresholds",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+   "impact": "serious",
+   "criteria": [
+    "1.4.3"
+   ],
+   "stories": [
+    "carousel--overview"
+   ],
+   "schemes": [
+    "dark"
+   ],
+   "viewports": [
+    "phone"
+   ],
+   "example": {
+    "html": "<figcaption class=\"demo-caption\">align=\"center\", two per page</figcaption>",
+    "message": "Element has insufficient color contrast of 1.14 (foreground color: #efeff0, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   "owner": "demo",
+   "note": "The demo background is only as wide as the viewport, so captions that overflow to the right land on white in dark mode. Fix: let the demo surface grow with its content (min-inline-size: max-content).",
+   "sameAs": null
+  },
+  {
+   "id": "landmark-one-main",
+   "title": "Document should have one main landmark",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "carousel--playground",
+    "carousel--horizontal",
+    "carousel--two-per-page-centered",
+    "carousel--vertical",
+    "carousel--default-slide",
+    "carousel--single-slide",
+    "carousel--controlled",
+    "carousel--custom-markers",
+    "carousel--overview"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<html lang=\"en\">",
+    "message": "Document does not have a main landmark"
+   },
+   "owner": "demo",
+   "note": "The demo page has no main landmark. Wrapping the stories in a main element would fix it.",
+   "sameAs": null
+  },
+  {
+   "id": "page-has-heading-one",
+   "title": "Page should contain a level-one heading",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "carousel--playground",
+    "carousel--horizontal",
+    "carousel--two-per-page-centered",
+    "carousel--vertical",
+    "carousel--default-slide",
+    "carousel--single-slide",
+    "carousel--controlled",
+    "carousel--custom-markers",
+    "carousel--overview"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<html lang=\"en\">",
+    "message": "Page must have a level-one heading"
+   },
+   "owner": "demo",
+   "note": "The demo page has no level-one heading. Adding one to the story wrapper would fix it.",
+   "sameAs": null
+  },
+  {
+   "id": "region",
+   "title": "All page content should be contained by landmarks",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "carousel--playground",
+    "carousel--horizontal",
+    "carousel--two-per-page-centered",
+    "carousel--vertical",
+    "carousel--default-slide",
+    "carousel--single-slide",
+    "carousel--controlled",
+    "carousel--custom-markers",
+    "carousel--overview"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<div id=\"storybook-root\">",
+    "message": "Some page content is not contained by landmarks"
+   },
+   "owner": "demo",
+   "note": "The demo content sits outside any landmark. Wrapping the stories in a main element would fix it.",
+   "sameAs": null
+  }
+ ],
+ "keyboard": [
+  {
+   "id": "focus-enters",
+   "title": "Focus moves into the dialog when it opens",
+   "failure": "Focus stays behind the dialog when it opens",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-stays",
+   "title": "Tab stays inside while a modal dialog is open",
+   "failure": "Tab leaves a modal dialog while it is open",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "escape",
+   "title": "Escape closes it",
+   "failure": "Escape does not close it",
+   "criteria": [],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-returns",
+   "title": "Focus returns to the button that opened it",
+   "failure": "Focus is lost when it closes",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "keyboard-scroll",
+   "title": "Long content can be scrolled with the keyboard",
+   "failure": "Long content cannot be scrolled with the keyboard",
+   "criteria": [
+    "2.1.1"
+   ],
+   "passed": 8,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "arrow-keys-stay-open",
+   "title": "Reading with the arrow keys keeps it open",
+   "failure": "Pressing an arrow key can close it",
+   "criteria": [],
+   "passed": 0,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-visible",
+   "title": "Keyboard focus is visible",
+   "failure": "Keyboard focus is invisible on some controls",
+   "criteria": [
+    "2.4.7"
+   ],
+   "passed": 8,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-on-screen",
+   "title": "The focused control is on screen",
+   "failure": "The focused control is off screen or covered",
+   "criteria": [
+    "2.4.11"
+   ],
+   "passed": 8,
+   "failed": [],
+   "inconclusive": []
+  }
+ ],
+ "needsReview": [
+  "bypass",
+  "color-contrast",
+  "label-content-name-mismatch",
+  "target-size"
+ ]
+}

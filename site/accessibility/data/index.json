@@ -2,5 +2,29 @@
  {
   "id": "drawer",
   "name": "@present-day/drawer"
+ },
+ {
+  "id": "carousel",
+  "name": "@present-day/carousel"
+ },
+ {
+  "id": "scroll-area",
+  "name": "@present-day/scroll-area"
+ },
+ {
+  "id": "reveal-row",
+  "name": "@present-day/reveal-row"
+ },
+ {
+  "id": "animated-number",
+  "name": "@present-day/animated-number"
+ },
+ {
+  "id": "device",
+  "name": "@present-day/device"
+ },
+ {
+  "id": "buzz",
+  "name": "@present-day/buzz"
  }
 ]
