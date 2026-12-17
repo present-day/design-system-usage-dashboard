@@ -1,0 +1,158 @@
+{
+ "name": "@present-day/buzz",
+ "version": "0.1.2",
+ "storybook": null,
+ "source": "https://github.com/present-day/buzz",
+ "scannedAt": "2026-12-17",
+ "tools": {
+  "axe": "4.14.1",
+  "browser": "chromium 160.0.8195.19"
+ },
+ "viewports": [
+  "phone",
+  "desktop"
+ ],
+ "schemes": [
+  "light",
+  "dark"
+ ],
+ "stories": [
+  {
+   "id": "playground",
+   "name": "Playground",
+   "url": "https://present-day.github.io/buzz/"
+  }
+ ],
+ "skipped": [],
+ "violations": [
+  {
+   "id": "landmark-one-main",
+   "title": "Document should have one main landmark",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "playground"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<html lang=\"en\">",
+    "message": "Document does not have a main landmark"
+   },
+   "owner": "demo",
+   "note": "The playground page has no main landmark. Wrapping its content in a main element would fix it.",
+   "sameAs": null
+  },
+  {
+   "id": "region",
+   "title": "All page content should be contained by landmarks",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "playground"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<h1>Buzz playground</h1>",
+    "message": "Some page content is not contained by landmarks"
+   },
+   "owner": "demo",
+   "note": "The playground content sits outside any landmark. Wrapping it in a main element would fix it.",
+   "sameAs": null
+  }
+ ],
+ "keyboard": [
+  {
+   "id": "focus-enters",
+   "title": "Focus moves into the dialog when it opens",
+   "failure": "Focus stays behind the dialog when it opens",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": []
+  },
+  {
+   "id": "focus-stays",
+   "title": "Tab stays inside while a modal dialog is open",
+   "failure": "Tab leaves a modal dialog while it is open",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": []
+  },
+  {
+   "id": "escape",
+   "title": "Escape closes it",
+   "failure": "Escape does not close it",
+   "criteria": [],
+   "passed": 0,
+   "failed": []
+  },
+  {
+   "id": "focus-returns",
+   "title": "Focus returns to the button that opened it",
+   "failure": "Focus is lost when it closes",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": []
+  },
+  {
+   "id": "keyboard-scroll",
+   "title": "Long content can be scrolled with the keyboard",
+   "failure": "Long content cannot be scrolled with the keyboard",
+   "criteria": [
+    "2.1.1"
+   ],
+   "passed": 1,
+   "failed": []
+  },
+  {
+   "id": "arrow-keys-stay-open",
+   "title": "Reading with the arrow keys keeps it open",
+   "failure": "Pressing an arrow key can close it",
+   "criteria": [],
+   "passed": 0,
+   "failed": []
+  },
+  {
+   "id": "focus-visible",
+   "title": "Keyboard focus is visible",
+   "failure": "Keyboard focus is invisible on some controls",
+   "criteria": [
+    "2.4.7"
+   ],
+   "passed": 1,
+   "failed": []
+  },
+  {
+   "id": "focus-on-screen",
+   "title": "The focused control is on screen",
+   "failure": "The focused control is off screen or covered",
+   "criteria": [
+    "2.4.11"
+   ],
+   "passed": 1,
+   "failed": []
+  }
+ ],
+ "needsReview": []
+}

@@ -1,0 +1,300 @@
+{
+ "name": "@present-day/reveal-row",
+ "version": "0.4.2",
+ "storybook": "https://present-day.github.io/reveal-row/",
+ "source": "https://github.com/present-day/reveal-row",
+ "scannedAt": "2026-12-17",
+ "tools": {
+  "axe": "4.14.1",
+  "browser": "chromium 160.0.8195.19"
+ },
+ "viewports": [
+  "phone",
+  "desktop"
+ ],
+ "schemes": [
+  "light",
+  "dark"
+ ],
+ "stories": [
+  {
+   "id": "revealrow--right-mode",
+   "name": "Right mode (default)"
+  },
+  {
+   "id": "revealrow--multiple-actions",
+   "name": "Multiple Actions"
+  },
+  {
+   "id": "revealrow--left-mode",
+   "name": "Left Mode"
+  },
+  {
+   "id": "revealrow--both-mode",
+   "name": "Both Mode"
+  },
+  {
+   "id": "revealrow--imperative-ref-api",
+   "name": "Imperative ref API"
+  },
+  {
+   "id": "revealrow--custom-action-widths",
+   "name": "Custom Action Widths"
+  },
+  {
+   "id": "revealrow--animation-presets",
+   "name": "Animation Presets"
+  },
+  {
+   "id": "revealrow--disabled-state",
+   "name": "Disabled State"
+  },
+  {
+   "id": "revealrow--no-handle",
+   "name": "No Handle"
+  },
+  {
+   "id": "revealrow--behind-reveal",
+   "name": "Behind Reveal"
+  },
+  {
+   "id": "revealrow--behind-reveal-both-sides",
+   "name": "Behind Reveal Both Sides"
+  },
+  {
+   "id": "revealrow--overview",
+   "name": "Overview"
+  }
+ ],
+ "skipped": [],
+ "violations": [
+  {
+   "id": "color-contrast",
+   "title": "Elements must meet minimum color contrast ratio thresholds",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+   "impact": "serious",
+   "criteria": [
+    "1.4.3"
+   ],
+   "stories": [
+    "revealrow--right-mode",
+    "revealrow--multiple-actions",
+    "revealrow--left-mode",
+    "revealrow--both-mode",
+    "revealrow--imperative-ref-api",
+    "revealrow--custom-action-widths",
+    "revealrow--animation-presets",
+    "revealrow--disabled-state",
+    "revealrow--no-handle",
+    "revealrow--behind-reveal",
+    "revealrow--behind-reveal-both-sides",
+    "revealrow--overview"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<h2 class=\"mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400\">Right mode (default)</h2>",
+    "message": "Element has insufficient color contrast of 4.34 (foreground color: #71717b, background color: #f4f3ef, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   "owner": "demo",
+   "note": "The stories use zinc-500 text on off-white and near-black, just under 4.5:1. In the overview, captions also overflow past the dark background onto white. Fix: use a stronger gray and let the demo surface grow with its content.",
+   "sameAs": null
+  },
+  {
+   "id": "landmark-one-main",
+   "title": "Document should have one main landmark",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "revealrow--right-mode",
+    "revealrow--multiple-actions",
+    "revealrow--left-mode",
+    "revealrow--both-mode",
+    "revealrow--imperative-ref-api",
+    "revealrow--custom-action-widths",
+    "revealrow--animation-presets",
+    "revealrow--disabled-state",
+    "revealrow--no-handle",
+    "revealrow--behind-reveal",
+    "revealrow--behind-reveal-both-sides",
+    "revealrow--overview"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<html lang=\"en\">",
+    "message": "Document does not have a main landmark"
+   },
+   "owner": "demo",
+   "note": "The demo page has no main landmark. Wrapping the stories in a main element would fix it.",
+   "sameAs": null
+  },
+  {
+   "id": "page-has-heading-one",
+   "title": "Page should contain a level-one heading",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "revealrow--right-mode",
+    "revealrow--multiple-actions",
+    "revealrow--left-mode",
+    "revealrow--both-mode",
+    "revealrow--imperative-ref-api",
+    "revealrow--custom-action-widths",
+    "revealrow--animation-presets",
+    "revealrow--disabled-state",
+    "revealrow--no-handle",
+    "revealrow--behind-reveal",
+    "revealrow--behind-reveal-both-sides",
+    "revealrow--overview"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<html lang=\"en\">",
+    "message": "Page must have a level-one heading"
+   },
+   "owner": "demo",
+   "note": "The demo page has no level-one heading. Adding one to the story wrapper would fix it.",
+   "sameAs": null
+  },
+  {
+   "id": "region",
+   "title": "All page content should be contained by landmarks",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "revealrow--right-mode",
+    "revealrow--multiple-actions",
+    "revealrow--left-mode",
+    "revealrow--both-mode",
+    "revealrow--imperative-ref-api",
+    "revealrow--custom-action-widths",
+    "revealrow--animation-presets",
+    "revealrow--disabled-state",
+    "revealrow--no-handle",
+    "revealrow--behind-reveal",
+    "revealrow--behind-reveal-both-sides",
+    "revealrow--overview"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<h2 class=\"mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400\">Right mode (default)</h2>",
+    "message": "Some page content is not contained by landmarks"
+   },
+   "owner": "demo",
+   "note": "The demo content sits outside any landmark. Wrapping the stories in a main element would fix it.",
+   "sameAs": null
+  }
+ ],
+ "keyboard": [
+  {
+   "id": "focus-enters",
+   "title": "Focus moves into the dialog when it opens",
+   "failure": "Focus stays behind the dialog when it opens",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": []
+  },
+  {
+   "id": "focus-stays",
+   "title": "Tab stays inside while a modal dialog is open",
+   "failure": "Tab leaves a modal dialog while it is open",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": []
+  },
+  {
+   "id": "escape",
+   "title": "Escape closes it",
+   "failure": "Escape does not close it",
+   "criteria": [],
+   "passed": 0,
+   "failed": []
+  },
+  {
+   "id": "focus-returns",
+   "title": "Focus returns to the button that opened it",
+   "failure": "Focus is lost when it closes",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 0,
+   "failed": []
+  },
+  {
+   "id": "keyboard-scroll",
+   "title": "Long content can be scrolled with the keyboard",
+   "failure": "Long content cannot be scrolled with the keyboard",
+   "criteria": [
+    "2.1.1"
+   ],
+   "passed": 12,
+   "failed": []
+  },
+  {
+   "id": "arrow-keys-stay-open",
+   "title": "Reading with the arrow keys keeps it open",
+   "failure": "Pressing an arrow key can close it",
+   "criteria": [],
+   "passed": 0,
+   "failed": []
+  },
+  {
+   "id": "focus-visible",
+   "title": "Keyboard focus is visible",
+   "failure": "Keyboard focus is invisible on some controls",
+   "criteria": [
+    "2.4.7"
+   ],
+   "passed": 12,
+   "failed": []
+  },
+  {
+   "id": "focus-on-screen",
+   "title": "The focused control is on screen",
+   "failure": "The focused control is off screen or covered",
+   "criteria": [
+    "2.4.11"
+   ],
+   "passed": 12,
+   "failed": []
+  }
+ ],
+ "needsReview": [
+  "bypass",
+  "color-contrast"
+ ]
+}
