@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility Report</title>
+<meta name="description" content="Automated accessibility and keyboard checks for each component library, with what failed, why, and how to fix it.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e;
+    --grid: #e1e0d9; --axis: #c3c2b7; --link: #256abf; --fail: #b3261e; --pass: #006300;
+    --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7;
+      --grid: #2c2c2a; --axis: #383835; --link: #5598e7; --fail: #ff8a80; --pass: #4cc24c;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+  h1, h2, h3, p, ul { margin: 0; }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  h2 { font-size: 20px; font-weight: 600; }
+  h3 { font-size: 17px; font-weight: 600; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible, select:focus-visible, summary:focus-visible, .scroll:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .meta { color: var(--ink2); font-size: 14px; }
+  .head, main, section { display: flex; flex-direction: column; }
+  .head { gap: 10px; } main { gap: 40px; } section { gap: 14px; }
+  .picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+  select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); min-height: 40px; padding: 0 10px; }
+  .summary { font-size: 18px; }
+  .finding { border-top: 1px solid var(--grid); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .finding details { font-size: 14px; }
+  summary { cursor: pointer; padding: 6px 0; }
+  code { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+  ul { padding-left: 20px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  thead th { font-weight: 500; color: var(--ink2); font-size: 14px; }
+  tbody th { font-weight: 400; }
+  .fail, .pass { font-weight: 600; white-space: nowrap; }
+  .fail { color: var(--fail); } .pass { color: var(--pass); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <p class="meta"><a href="../">Design System Usage</a></p>
+    <h1 id="title">Accessibility report</h1>
+    <p class="meta" id="meta"></p>
+    <div class="picker" id="picker" hidden>
+      <label for="system">Component library</label>
+      <select id="system"></select>
+    </div>
+  </header>
+  <main id="report" aria-live="polite"><p>Loading the report.</p></main>
+</div>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter((c) => c != null));
+  return node;
+}
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+/** Report data comes from scanned pages, so only plain https links become clickable. */
+function link(href, text) {
+  return URL.parse(href)?.protocol === 'https:' ? el('a', { href }, text) : text;
+}
+
+/** Hides a finding only for the examples where the failure it duplicates is also shown. */
+function withoutDuplicates(findings) {
+  return findings.flatMap((f) => {
+    const covered = findings.find((other) => other.item.id === f.item.sameAs)?.stories ?? [];
+    const stories = f.stories.filter((id) => !covered.includes(id));
+    return stories.length ? [{ ...f, stories }] : [];
+  });
+}
+
+async function load(path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`${path} returned ${res.status}`);
+  return res.json();
+}
+
+function storyLink(report, id) {
+  const story = report.stories.find((s) => s.id === id);
+  const href = story?.url ?? `${report.storybook}?path=/story/${id}`;
+  return link(href, story?.name ?? id);
+}
+
+function finding(report, item, stories) {
+  const basis = item.criteria.length ? `WCAG ${item.criteria.join(', ')}` : 'Good practice, not a WCAG rule';
+  const seen = item.schemes?.length === 1 ? ` Only in ${item.schemes[0]} mode.` : '';
+  return el('article', { className: 'finding' },
+    el('h3', {}, item.failure ?? item.title),
+    el('p', { className: 'meta' }, `${basis}. ${plural(stories.length, 'example')}.${seen}`),
+    item.note ? el('p', {}, item.note) : null,
+    el('details', {},
+      el('summary', {}, 'Where it happens'),
+      el('ul', {}, ...stories.map((id) => el('li', {}, storyLink(report, id)))),
+      item.example ? el('p', {}, el('code', {}, item.example.html)) : null,
+      item.helpUrl ? el('p', {}, link(item.helpUrl, 'About this rule')) : null));
+}
+
+function result(check) {
+  if (check.failed.length) return el('span', { className: 'fail' }, 'Fails');
+  return check.inconclusive?.length ? 'Not certain' : el('span', { className: 'pass' }, 'Passes');
+}
+
+function render(report) {
+  const failedKeys = report.keyboard.filter((k) => k.failed.length);
+  const all = withoutDuplicates([
+    ...failedKeys.map((k) => ({ item: k, stories: k.failed })),
+    ...report.violations.map((v) => ({ item: v, stories: v.stories })),
+  ]);
+  const groups = [
+    ['package', 'In the package', 'These reach everyone who installs it.'],
+    ['unreviewed', 'Not reviewed yet', 'A person still has to work out the cause.'],
+    ['demo', 'In the demo pages', 'These are in the Storybook examples, not in the published code.'],
+  ].map(([owner, title, intro]) => ({ title, intro, list: all.filter((f) => f.item.owner === owner), owner }));
+  const count = (owner) => groups.find((g) => g.owner === owner).list.length;
+
+  $('title').textContent = report.name;
+  document.title = `${report.name}: accessibility report`;
+  $('meta').textContent = `Checked ${report.scannedAt} with axe-core ${report.tools.axe} in ${report.tools.browser}.${report.version ? ` The latest source version that day was ${report.version}; the live examples may lag behind it.` : ''}`;
+
+  const ran = report.keyboard.filter((k) => k.passed || k.failed.length || k.inconclusive?.length);
+  const summary = all.length
+    ? `${plural(count('package'), 'problem')} in the package and ${count('demo')} in its demo pages, across ${plural(report.stories.length, 'example')}.${count('unreviewed') ? ` ${count('unreviewed')} not reviewed yet.` : ''}`
+    : `No problems found by these checks across ${plural(report.stories.length, 'example')}.`;
+
+  const sections = [el('p', { className: 'summary' }, summary)];
+  for (const g of groups) {
+    if (!g.list.length) continue;
+    sections.push(el('section', {}, el('h2', {}, g.title), el('p', { className: 'meta' }, g.intro), ...g.list.map((f) => finding(report, f.item, f.stories))));
+  }
+  if (ran.length) {
+    const rows = ran.map((k) => el('tr', {},
+      el('th', { scope: 'row' }, k.title),
+      el('td', {}, result(k)),
+      el('td', {}, `${k.passed} of ${k.passed + k.failed.length + (k.inconclusive?.length ?? 0)}`)));
+    const scroller = el('div', { className: 'scroll', tabIndex: 0, role: 'region' },
+      el('table', {}, el('thead', {}, el('tr', {}, ...['Check', 'Result', 'Examples that pass'].map((t) => el('th', { scope: 'col' }, t)))), el('tbody', {}, ...rows)));
+    scroller.setAttribute('aria-label', 'Keyboard checks');
+    sections.push(el('section', {}, el('h2', {}, 'Keyboard checks'), el('p', { className: 'meta' }, 'A script presses real keys in each example. Examples where a check does not apply are left out.'), scroller));
+  }
+  const limits = [
+    'Nobody has tested it with a screen reader, at 200% zoom or on a real phone for this report.',
+    `Every check ran in ${report.tools.browser.split(' ')[0]} only. Safari and Firefox handle focus and scrolling differently.`,
+    'Automated rules find only some accessibility problems. This is not a statement of WCAG or Section 508 conformance.',
+    ...(report.needsReview.length ? [`The tool could not decide every case for ${report.needsReview.join(' and ')}, so a person needs to look.`] : []),
+    ...report.skipped.map((s) => `Skipped “${s.name}”: ${s.reason}`),
+  ];
+  sections.push(el('section', {}, el('h2', {}, 'What this does not cover'), el('ul', {}, ...limits.map((t) => el('li', {}, t)))));
+  const links = [report.source && link(report.source, 'Source code'), report.storybook && link(report.storybook, 'Live examples')].filter(Boolean);
+  if (links.length) sections.push(el('p', {}, ...links.flatMap((l, i) => (i ? [' · ', l] : [l]))));
+  $('report').replaceChildren(...sections);
+}
+
+function showError(error) {
+  $('title').textContent = 'Accessibility report';
+  $('meta').textContent = '';
+  $('report').replaceChildren(el('p', {}, `The report could not be loaded: ${error.message}`));
+}
+
+let latestRequest = 0;
+
+try {
+  const systems = await load('data/index.json');
+  const current = () => systems.find((s) => s.id === new URLSearchParams(location.search).get('system')) ?? systems[0];
+  const show = async () => {
+    const request = ++latestRequest;
+    const { id } = current();
+    $('system').value = id;
+    try {
+      const report = await load(`data/${id}.json`);
+      if (request === latestRequest) render(report);
+    } catch (error) {
+      if (request === latestRequest) showError(error);
+    }
+  };
+  $('system').append(...systems.map((s) => el('option', { value: s.id }, s.name)));
+  $('picker').hidden = systems.length < 2;
+  $('system').addEventListener('change', async (event) => {
+    history.pushState(null, '', `?system=${event.target.value}`);
+    await show();
+  });
+  addEventListener('popstate', show);
+  await show();
+} catch (error) {
+  showError(error);
+}
+</script>
+</body>
+</html>

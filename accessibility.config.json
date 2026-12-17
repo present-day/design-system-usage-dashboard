@@ -1,0 +1,42 @@
+{
+  "systems": [
+    {
+      "id": "drawer",
+      "name": "@present-day/drawer",
+      "storybook": "https://present-day.github.io/drawer/",
+      "packageJson": "https://raw.githubusercontent.com/present-day/drawer/main/package.json",
+      "source": "https://github.com/present-day/drawer",
+      "component": "[role=dialog]",
+      "opener": "Open drawer",
+      "stories": {
+        "drawer--footer-loop": { "skip": "Opens only after its own start button, so nothing is on screen to check." },
+        "drawer--not-dismissible": { "escape": false }
+      },
+      "triage": {
+        "keyboard-scroll": {
+          "owner": "package",
+          "note": "Drawer.Scrollable never takes focus, so the arrow keys go to the drawer and not the list. Fix: make the scroll area focusable (tabindex=\"0\" with a name) when its content overflows and holds nothing focusable."
+        },
+        "arrow-keys-stay-open": {
+          "owner": "package",
+          "note": "The drawer moves by native scrolling, so Up and Page Up scroll it toward closed. At the lowest stop, one press dismisses it. Fix: stop arrow keys at the lowest stop and leave dismissal to Escape."
+        },
+        "scrollable-region-focusable": {
+          "owner": "package",
+          "sameAs": "keyboard-scroll",
+          "note": "The same cause as the keyboard scrolling failure, caught by the automated rule."
+        },
+        "aria-dialog-name": {
+          "owner": "demo",
+          "note": "These stories pass no title or ariaLabel. The package supports both but doesn't warn when they're missing; a development warning would catch this for everyone who uses it."
+        },
+        "color-contrast": {
+          "owner": "demo",
+          "note": "These stories give the drawer no background color, so its text sits on the dimmed page. The package ships without a surface color on purpose."
+        },
+        "region": { "owner": "demo", "note": "Demo text outside a landmark." },
+        "landmark-one-main": { "owner": "demo", "note": "The demo page has no main landmark." }
+      }
+    }
+  ]
+}

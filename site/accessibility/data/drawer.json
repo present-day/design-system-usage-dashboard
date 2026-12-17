@@ -1,0 +1,341 @@
+{
+ "name": "@present-day/drawer",
+ "version": "3.2.3",
+ "storybook": "https://present-day.github.io/drawer/",
+ "source": "https://github.com/present-day/drawer",
+ "scannedAt": "2026-12-17",
+ "tools": {
+  "axe": "4.14.1",
+  "browser": "chromium 160.0.8195.19"
+ },
+ "viewports": [
+  "phone",
+  "desktop"
+ ],
+ "schemes": [
+  "light",
+  "dark"
+ ],
+ "stories": [
+  {
+   "id": "drawer--playground",
+   "name": "Playground"
+  },
+  {
+   "id": "drawer--auto-short-content",
+   "name": "AUTO — short content"
+  },
+  {
+   "id": "drawer--auto-long-scrollable-list",
+   "name": "AUTO — long scrollable list"
+  },
+  {
+   "id": "drawer--auto-search-keyboard",
+   "name": "AUTO — search + list (iOS keyboard)"
+  },
+  {
+   "id": "drawer--snaps-search-keyboard",
+   "name": "Snaps + search (compare)"
+  },
+  {
+   "id": "drawer--auto-loading-then-taller",
+   "name": "AUTO — loading then taller"
+  },
+  {
+   "id": "drawer--mixed-auto-pixel-full",
+   "name": "Mixed: AUTO + pixel + FULL snaps"
+  },
+  {
+   "id": "drawer--full",
+   "name": "FULL"
+  },
+  {
+   "id": "drawer--screen",
+   "name": "SCREEN"
+  },
+  {
+   "id": "drawer--screen-with-keyboard",
+   "name": "SCREEN + keyboard"
+  },
+  {
+   "id": "drawer--fraction-snaps",
+   "name": "Fraction snaps"
+  },
+  {
+   "id": "drawer--pixel-snaps",
+   "name": "Pixel snaps"
+  },
+  {
+   "id": "drawer--default-snap-point",
+   "name": "defaultSnapPoint"
+  },
+  {
+   "id": "drawer--not-dismissible",
+   "name": "Not dismissible"
+  },
+  {
+   "id": "drawer--non-modal",
+   "name": "Non-modal"
+  },
+  {
+   "id": "drawer--top-inset-zero",
+   "name": "topInsetPx = 0"
+  },
+  {
+   "id": "drawer--bottom-inset",
+   "name": "bottomInsetPx (bottom chrome)"
+  },
+  {
+   "id": "drawer--accessible-title",
+   "name": "title + description a11y"
+  },
+  {
+   "id": "drawer--theming",
+   "name": "Theming: slots + overlay"
+  },
+  {
+   "id": "drawer--overlay-fade-from-index",
+   "name": "fadeFromIndex (overlay by snap)"
+  },
+  {
+   "id": "drawer--imperative-ref",
+   "name": "Imperative ref"
+  },
+  {
+   "id": "drawer--controlled-active-snap",
+   "name": "Controlled active snap"
+  },
+  {
+   "id": "drawer--stack",
+   "name": "Stack"
+  },
+  {
+   "id": "drawer--content-scroll-full",
+   "name": "contentScroll top"
+  },
+  {
+   "id": "drawer--content-scroll-from",
+   "name": "contentScroll top, contentScrollFrom 0.65"
+  },
+  {
+   "id": "drawer--content-scroll-always",
+   "name": "contentScroll always"
+  },
+  {
+   "id": "drawer--height-change",
+   "name": "onHeightChange"
+  }
+ ],
+ "skipped": [
+  {
+   "id": "drawer--footer-loop",
+   "name": "Footer + long list (loop)",
+   "reason": "Opens only after its own start button, so nothing is on screen to check."
+  }
+ ],
+ "violations": [
+  {
+   "id": "scrollable-region-focusable",
+   "title": "Scrollable region must have keyboard access",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
+   "impact": "serious",
+   "criteria": [
+    "2.1.1",
+    "2.1.3"
+   ],
+   "stories": [
+    "drawer--auto-long-scrollable-list",
+    "drawer--auto-search-keyboard",
+    "drawer--full",
+    "drawer--screen",
+    "drawer--content-scroll-always"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<div data-drawer-scroll=\"\" data-scroll-drawer-scrollable=\"\" class=\"min-h-0 flex-1 px-4 pb-5\">",
+    "message": "Element should have focusable content"
+   },
+   "owner": "package",
+   "note": "The same cause as the keyboard scrolling failure, caught by the automated rule.",
+   "sameAs": "keyboard-scroll"
+  },
+  {
+   "id": "color-contrast",
+   "title": "Elements must meet minimum color contrast ratio thresholds",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+   "impact": "serious",
+   "criteria": [
+    "1.4.3"
+   ],
+   "stories": [
+    "drawer--stack",
+    "drawer--content-scroll-full",
+    "drawer--content-scroll-from",
+    "drawer--content-scroll-always"
+   ],
+   "schemes": [
+    "light"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<p class=\"text-sm opacity-75\">Open the next drawer on top of this one.</p>",
+    "message": "Element has insufficient color contrast of 3.83 (foreground color: #1f1f1e, background color: #7a7a78, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   "owner": "demo",
+   "note": "These stories give the drawer no background color, so its text sits on the dimmed page. The package ships without a surface color on purpose.",
+   "sameAs": null
+  },
+  {
+   "id": "aria-dialog-name",
+   "title": "ARIA dialog and alertdialog nodes should have an accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-dialog-name?application=axeAPI",
+   "impact": "serious",
+   "criteria": [],
+   "stories": [
+    "drawer--controlled-active-snap",
+    "drawer--stack",
+    "drawer--content-scroll-full",
+    "drawer--content-scroll-from",
+    "drawer--content-scroll-always",
+    "drawer--height-change"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<div role=\"dialog\" aria-modal=\"true\" tabindex=\"-1\" data-scroll-drawer-sheet=\"\" style=\"padding-bottom: env(safe-area-inset-bottom, 0px); height: 561px;\">",
+    "message": "aria-label attribute does not exist or is empty"
+   },
+   "owner": "demo",
+   "note": "These stories pass no title or ariaLabel. The package supports both but doesn't warn when they're missing; a development warning would catch this for everyone who uses it.",
+   "sameAs": null
+  },
+  {
+   "id": "region",
+   "title": "All page content should be contained by landmarks",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+   "impact": "moderate",
+   "criteria": [],
+   "stories": [
+    "drawer--non-modal",
+    "drawer--controlled-active-snap",
+    "drawer--height-change"
+   ],
+   "schemes": [
+    "light",
+    "dark"
+   ],
+   "viewports": [
+    "phone",
+    "desktop"
+   ],
+   "example": {
+    "html": "<p class=\"text-sm text-muted\">Page paragraph 1. Scroll the page while the drawer is open to confirm the body is not locked.</p>",
+    "message": "Some page content is not contained by landmarks"
+   },
+   "owner": "demo",
+   "note": "Demo text outside a landmark.",
+   "sameAs": null
+  }
+ ],
+ "keyboard": [
+  {
+   "id": "focus-enters",
+   "title": "Focus moves into the dialog when it opens",
+   "failure": "Focus stays behind the dialog when it opens",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 25,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-stays",
+   "title": "Tab stays inside while a modal dialog is open",
+   "failure": "Tab leaves a modal dialog while it is open",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 25,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "escape",
+   "title": "Escape closes it",
+   "failure": "Escape does not close it",
+   "criteria": [],
+   "passed": 24,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "focus-returns",
+   "title": "Focus returns to the button that opened it",
+   "failure": "Focus is lost when it closes",
+   "criteria": [
+    "2.4.3"
+   ],
+   "passed": 24,
+   "failed": [],
+   "inconclusive": []
+  },
+  {
+   "id": "keyboard-scroll",
+   "title": "Long content can be scrolled with the keyboard",
+   "failure": "Long content cannot be scrolled with the keyboard",
+   "criteria": [
+    "2.1.1"
+   ],
+   "passed": 0,
+   "failed": [
+    "drawer--auto-long-scrollable-list",
+    "drawer--auto-search-keyboard",
+    "drawer--full",
+    "drawer--screen",
+    "drawer--content-scroll-always"
+   ],
+   "inconclusive": [],
+   "owner": "package",
+   "note": "Drawer.Scrollable never takes focus, so the arrow keys go to the drawer and not the list. Fix: make the scroll area focusable (tabindex=\"0\" with a name) when its content overflows and holds nothing focusable.",
+   "sameAs": null
+  },
+  {
+   "id": "arrow-keys-stay-open",
+   "title": "Reading with the arrow keys keeps it open",
+   "failure": "Pressing an arrow key can close it",
+   "criteria": [],
+   "passed": 1,
+   "failed": [
+    "drawer--auto-long-scrollable-list",
+    "drawer--auto-search-keyboard",
+    "drawer--full",
+    "drawer--screen"
+   ],
+   "inconclusive": [],
+   "owner": "package",
+   "note": "The drawer moves by native scrolling, so Up and Page Up scroll it toward closed. At the lowest stop, one press dismisses it. Fix: stop arrow keys at the lowest stop and leave dismissal to Escape.",
+   "sameAs": null
+  }
+ ],
+ "needsReview": [
+  "color-contrast",
+  "scrollable-region-focusable"
+ ]
+}
