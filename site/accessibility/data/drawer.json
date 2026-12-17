@@ -341,7 +341,8 @@
     "2.4.7"
    ],
    "passed": 8,
-   "failed": []
+   "failed": [],
+   "inconclusive": []
   },
   {
    "id": "focus-on-screen",
@@ -354,6 +355,7 @@
    "failed": [
     "drawer--height-change"
    ],
+   "inconclusive": [],
    "example": {
     "html": "<button type=\"button\" class=\"rounded-lg bg-accent px-3 py-1.5 text-sm font-medium text-accent-fg hover:opacity-90\" style=\"\">Open drawer</button>"
    },

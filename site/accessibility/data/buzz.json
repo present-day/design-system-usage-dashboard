@@ -85,7 +85,8 @@
     "2.4.3"
    ],
    "passed": 0,
-   "failed": []
+   "failed": [],
+   "inconclusive": []
   },
   {
    "id": "focus-stays",
@@ -95,7 +96,8 @@
     "2.4.3"
    ],
    "passed": 0,
-   "failed": []
+   "failed": [],
+   "inconclusive": []
   },
   {
    "id": "escape",
@@ -103,7 +105,8 @@
    "failure": "Escape does not close it",
    "criteria": [],
    "passed": 0,
-   "failed": []
+   "failed": [],
+   "inconclusive": []
   },
   {
    "id": "focus-returns",
@@ -113,7 +116,8 @@
     "2.4.3"
    ],
    "passed": 0,
-   "failed": []
+   "failed": [],
+   "inconclusive": []
   },
   {
    "id": "keyboard-scroll",
@@ -123,7 +127,8 @@
     "2.1.1"
    ],
    "passed": 1,
-   "failed": []
+   "failed": [],
+   "inconclusive": []
   },
   {
    "id": "arrow-keys-stay-open",
@@ -131,7 +136,8 @@
    "failure": "Pressing an arrow key can close it",
    "criteria": [],
    "passed": 0,
-   "failed": []
+   "failed": [],
+   "inconclusive": []
   },
   {
    "id": "focus-visible",
@@ -141,7 +147,8 @@
     "2.4.7"
    ],
    "passed": 1,
-   "failed": []
+   "failed": [],
+   "inconclusive": []
   },
   {
    "id": "focus-on-screen",
@@ -151,7 +158,8 @@
     "2.4.11"
    ],
    "passed": 1,
-   "failed": []
+   "failed": [],
+   "inconclusive": []
   }
  ],
  "needsReview": []

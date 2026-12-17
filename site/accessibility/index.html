@@ -138,7 +138,7 @@ function render(report) {
 
   const ran = report.keyboard.filter((k) => k.passed || k.failed.length || k.inconclusive?.length);
   const summary = all.length
-    ? `${plural(count('package'), 'problem')} in the package and ${count('demo')} in its demo pages, across ${plural(report.stories.length, 'example')}.${count('unreviewed') ? ` ${count('unreviewed')} not reviewed yet.` : ''}`
+    ? `${count('package') ? `${plural(count('package'), 'problem')} in the package and ${count('demo')}` : `No problems in the package, and ${count('demo')}`} in its demo pages, across ${plural(report.stories.length, 'example')}.${count('unreviewed') ? ` ${count('unreviewed')} not reviewed yet.` : ''}`
     : `No problems found by these checks across ${plural(report.stories.length, 'example')}.`;
 
   const sections = [el('p', { className: 'summary' }, summary)];
