@@ -14,6 +14,11 @@
     "test": "node --test",
     "serve": "python3 -m http.server 4173 --directory site",
     "scale-test": "node scripts/scale-test.mjs",
-    "import-analytics": "node scripts/import-analytics.mjs"
+    "import-analytics": "node scripts/import-analytics.mjs",
+    "accessibility": "node accessibility/scan.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.0"
   }
 }
