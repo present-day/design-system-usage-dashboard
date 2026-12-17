@@ -56,10 +56,6 @@
       "packageJson": "https://raw.githubusercontent.com/present-day/carousel/main/package.json",
       "source": "https://github.com/present-day/carousel",
       "triage": {
-        "scrollable-region-focusable": {
-          "owner": "package",
-          "note": "The carousel track scrolls but has no tabindex. Chrome makes it focusable on its own, but not every browser does (Safari is one), and not every carousel has buttons or markers. Fix: give the track tabindex=\"0\" and a name when it overflows and holds nothing focusable."
-        },
         "color-contrast": {
           "owner": "demo",
           "note": "The demo background is only as wide as the viewport, so captions that overflow to the right land on white in dark mode. Fix: let the demo surface grow with its content (min-inline-size: max-content)."
@@ -85,10 +81,6 @@
       "packageJson": "https://raw.githubusercontent.com/present-day/scroll-area/main/package.json",
       "source": "https://github.com/present-day/scroll-area",
       "triage": {
-        "scrollable-region-focusable": {
-          "owner": "package",
-          "note": "The Radix version's viewport scrolls but has no tabindex, unlike the Base UI one. Chrome makes it focusable on its own, but not every browser does (Safari is one). Fix: add tabindex=\"0\" and a name when the content overflows and holds nothing focusable."
-        },
         "color-contrast": {
           "owner": "demo",
           "note": "The demo fades its small text with opacity, to just under 4.5:1. Its captions also land on white in dark mode, because the demo background is only as wide as the viewport. Fix: raise the opacity and let the surface grow with its content."

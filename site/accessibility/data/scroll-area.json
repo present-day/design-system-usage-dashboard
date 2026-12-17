@@ -1,6 +1,6 @@
 {
  "name": "@present-day/scroll-area",
- "version": "0.2.1",
+ "version": "0.3.0",
  "storybook": "https://present-day.github.io/scroll-area/",
  "source": "https://github.com/present-day/scroll-area",
  "scannedAt": "2026-12-17",
@@ -72,45 +72,6 @@
  ],
  "skipped": [],
  "violations": [
-  {
-   "id": "scrollable-region-focusable",
-   "title": "Scrollable region must have keyboard access",
-   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
-   "impact": "serious",
-   "criteria": [
-    "2.1.1",
-    "2.1.3"
-   ],
-   "stories": [
-    "scrollarea--playground",
-    "scrollarea--vertical-list",
-    "scrollarea--horizontal-chips",
-    "scrollarea--hidden-scrollbars",
-    "scrollarea--both-axes",
-    "scrollarea--shadow-on-card",
-    "scrollarea--tinted-surface",
-    "scrollarea--transparent-fade",
-    "scrollarea--external-viewport-ref",
-    "scrollarea--right-to-left",
-    "scrollarea--adapters-side-by-side",
-    "scrollarea--overview"
-   ],
-   "schemes": [
-    "light",
-    "dark"
-   ],
-   "viewports": [
-    "phone",
-    "desktop"
-   ],
-   "example": {
-    "html": "<div data-radix-scroll-area-viewport=\"\" class=\"sa-viewport\" style=\"overflow: hidden scroll;\">",
-    "message": "Element should have focusable content"
-   },
-   "owner": "package",
-   "note": "The Radix version's viewport scrolls but has no tabindex, unlike the Base UI one. Chrome makes it focusable on its own, but not every browser does (Safari is one). Fix: add tabindex=\"0\" and a name when the content overflows and holds nothing focusable.",
-   "sameAs": null
-  },
   {
    "id": "color-contrast",
    "title": "Elements must meet minimum color contrast ratio thresholds",
@@ -247,7 +208,7 @@
     "desktop"
    ],
    "example": {
-    "html": "<div data-radix-scroll-area-viewport=\"\" class=\"sa-viewport\" style=\"overflow: hidden scroll;\">",
+    "html": "<div data-radix-scroll-area-viewport=\"\" class=\"sa-viewport\" tabindex=\"0\" style=\"overflow: hidden scroll;\">",
     "message": "Some page content is not contained by landmarks"
    },
    "owner": "demo",

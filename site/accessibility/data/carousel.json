@@ -1,6 +1,6 @@
 {
  "name": "@present-day/carousel",
- "version": "0.0.4",
+ "version": "0.0.5",
  "storybook": "https://present-day.github.io/carousel/",
  "source": "https://github.com/present-day/carousel",
  "scannedAt": "2026-12-17",
@@ -56,41 +56,6 @@
  ],
  "skipped": [],
  "violations": [
-  {
-   "id": "scrollable-region-focusable",
-   "title": "Scrollable region must have keyboard access",
-   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
-   "impact": "serious",
-   "criteria": [
-    "2.1.1",
-    "2.1.3"
-   ],
-   "stories": [
-    "carousel--playground",
-    "carousel--horizontal",
-    "carousel--two-per-page-centered",
-    "carousel--vertical",
-    "carousel--default-slide",
-    "carousel--controlled",
-    "carousel--custom-markers",
-    "carousel--overview"
-   ],
-   "schemes": [
-    "light",
-    "dark"
-   ],
-   "viewports": [
-    "phone",
-    "desktop"
-   ],
-   "example": {
-    "html": "<div data-orientation=\"horizontal\" style=\"position: relative; display: flex; flex-direction: row; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width:",
-    "message": "Element should have focusable content"
-   },
-   "owner": "package",
-   "note": "The carousel track scrolls but has no tabindex. Chrome makes it focusable on its own, but not every browser does (Safari is one), and not every carousel has buttons or markers. Fix: give the track tabindex=\"0\" and a name when it overflows and holds nothing focusable.",
-   "sameAs": null
-  },
   {
    "id": "color-contrast",
    "title": "Elements must meet minimum color contrast ratio thresholds",
