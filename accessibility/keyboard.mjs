@@ -43,11 +43,11 @@ async function press(page, key) {
  */
 export async function checkKeyboard(openStory, { kind, component, opener, escape = true }) {
   const dialog = kind === 'dialog' ? await checkDialog(openStory, { component, opener, escape }) : {};
-  const { checks, examples, unreached } = await checkFocus(openStory);
-  if (kind !== 'dialog' && unreached) {
-    const { stuck, finished } = unreached.indices.length ? await unmovedByKeys(openStory, unreached.indices) : { stuck: [], finished: true };
-    checks['keyboard-scroll'] = !stuck.length ? 'pass' : finished ? 'fail' : 'inconclusive';
-    if (stuck.length) examples['keyboard-scroll'] = unreached.html[stuck[0]];
+  const { checks, examples, regions } = await checkFocus(openStory);
+  if (kind !== 'dialog' && regions.length) {
+    const { stuck, uncertain } = await unmovedByKeys(openStory, regions.length);
+    checks['keyboard-scroll'] = stuck.length ? 'fail' : uncertain ? 'inconclusive' : 'pass';
+    if (stuck.length) examples['keyboard-scroll'] = regions[stuck[0]];
   }
   return { checks: { ...dialog, ...checks }, examples };
 }
@@ -111,24 +111,28 @@ async function checkScroll(openStory, read, component) {
   }
 }
 
-/** Tabs through the story once, noting which focus stops show focus, are on screen, and sit in a scroll region. */
+/** Tabs through the story once, noting which focus stops show focus and are on screen. */
 async function checkFocus(openStory) {
   const page = await openStory();
   try {
     const regions = await page.evaluate(findScrollRegions);
-    const reached = new Set();
     const focused = [];
     const offScreen = [];
+    let partlyTested = false;
+    let finished = false;
     await page.evaluate(installStyleReader);
     for (let i = 0; i < MAX_TAB_STOPS; i++) {
       await page.keyboard.press('Tab');
       await page.waitForTimeout(TAB_WAIT_MS);
       const stop = await page.evaluate(readStop);
-      if (stop.end) break;
-      for (const region of stop.regions) reached.add(region);
+      if (stop.end) {
+        finished = true;
+        break;
+      }
       if (stop.iframe || stop.parked) continue;
       focused.push({ styles: stop.styles, html: stop.html });
-      if (!stop.onScreen) offScreen.push(stop.html);
+      if (stop.seen === 'no') offScreen.push(stop.html);
+      if (stop.seen === 'unsure') partlyTested = true;
     }
 
     await page.evaluate(() => document.activeElement?.blur());
@@ -139,46 +143,52 @@ async function checkFocus(openStory) {
 
     const checks = {};
     const examples = {};
-    const record = (id, failures) => {
-      checks[id] = failures.length ? 'fail' : 'pass';
+    const record = (id, failures, certain) => {
+      checks[id] = failures.length ? 'fail' : certain ? 'pass' : 'inconclusive';
       if (failures.length) examples[id] = failures[0];
     };
-    if (compared.length) record('focus-visible', compared.filter((s) => !s.visible).map((s) => s.html));
-    if (focused.length) record('focus-on-screen', offScreen);
+    if (compared.length) record('focus-visible', compared.filter((s) => !s.visible).map((s) => s.html), finished);
+    if (focused.length) record('focus-on-screen', offScreen, finished && !partlyTested);
 
-    const indices = regions.map((_, i) => i).filter((i) => !reached.has(i));
-    return { checks, examples, unreached: regions.length ? { indices, html: regions } : null };
+    return { checks, examples, regions };
   } finally {
     await page.close();
   }
 }
 
-/** Presses the scrolling keys at each Tab stop and returns the regions that never moved, and whether every stop was tried. */
-async function unmovedByKeys(openStory, indices) {
+/**
+ * Presses the scrolling keys at each Tab stop and returns the regions that never moved. A region that only Tab moved
+ * is uncertain: its controls can be reached, but the rest of its content may not be.
+ */
+async function unmovedByKeys(openStory, count) {
   const page = await openStory();
   try {
     await page.evaluate(findScrollRegions);
     await page.evaluate(installStyleReader);
-    const left = new Set(indices);
+    const left = new Set(Array.from({ length: count }, (_, i) => i));
+    const movedByTab = new Set();
     let finished = false;
-    const positions = () => page.evaluate(() => window.__regions.map((el) => `${el.scrollLeft},${el.scrollTop}`));
+    const movedBy = async (key) => {
+      const positions = () => page.evaluate(() => window.__regions.map((el) => `${el.scrollLeft},${el.scrollTop}`));
+      const before = await positions();
+      await page.keyboard.press(key);
+      await page.waitForTimeout(TAB_WAIT_MS);
+      const after = await positions();
+      return [...left].filter((region) => after[region] !== before[region]);
+    };
     for (let i = 0; i <= MAX_TAB_STOPS && left.size; i++) {
       for (const key of ['ArrowDown', 'PageDown', 'ArrowRight', 'ArrowLeft', 'ArrowUp', 'PageUp']) {
-        const before = await positions();
-        await page.keyboard.press(key);
-        await page.waitForTimeout(TAB_WAIT_MS);
-        const after = await positions();
-        for (const region of left) if (after[region] !== before[region]) left.delete(region);
+        for (const region of await movedBy(key)) left.delete(region);
         if (!left.size) break;
       }
-      await page.keyboard.press('Tab');
-      await page.waitForTimeout(TAB_WAIT_MS);
+      for (const region of await movedBy('Tab')) movedByTab.add(region);
       if ((await page.evaluate(readStop)).end) {
         finished = true;
         break;
       }
     }
-    return { stuck: [...left], finished: finished || !left.size };
+    const stuck = finished ? [...left].filter((region) => !movedByTab.has(region)) : [];
+    return { stuck, uncertain: left.size > stuck.length };
   } finally {
     await page.close();
   }
@@ -221,19 +231,18 @@ function readStop() {
   let el = document.activeElement;
   while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
   if (!el || el === document.body || el === document.documentElement) return { end: true };
-  const regions = (window.__regions ?? []).flatMap((region, i) => (region.contains(el) ? [i] : []));
   // Tab presses inside a frame all report the frame, so it can't count as having come around again.
-  if (el.tagName === 'IFRAME') return { iframe: true, regions };
+  if (el.tagName === 'IFRAME') return { iframe: true };
   // A focus trap with nothing to focus parks focus on its container, which is not a control.
   const parked = el.getAttribute('tabindex') === '-1';
   if (window.__stops.includes(el) || window.__parked.includes(el)) return { end: true };
   if (parked) {
     window.__parked.push(el);
-    return { parked, regions };
+    return { parked };
   }
   window.__stops.push(el);
 
-  // WCAG 2.4.11 only asks that some of it shows, so test the middle of the part inside the viewport.
+  // WCAG 2.4.11 only asks that some of it shows, so sample the part inside the viewport.
   const rect = el.getClientRects()[0] ?? el.getBoundingClientRect();
   const left = Math.max(rect.left, 0);
   const right = Math.min(rect.right, innerWidth);
@@ -242,13 +251,25 @@ function readStop() {
   // Hit testing passes through pointer-events: none, even where the element is in plain view.
   const pointerEvents = el.style.pointerEvents;
   el.style.pointerEvents = 'auto';
-  let hit = right > left && bottom > top ? el.getRootNode().elementFromPoint((left + right) / 2, (top + bottom) / 2) : null;
+  const ancestors = (node) => (node ? [node, ...ancestors(node.parentNode ?? node.host)] : []);
+  const spots = [0.02, 0.25, 0.5, 0.75, 0.98];
+  const hits = right > left && bottom > top
+    ? spots.flatMap((x) => spots.map((y) => ancestors(el.getRootNode().elementFromPoint(left + (right - left) * x, top + (bottom - top) * y))))
+    : [];
   el.style.pointerEvents = pointerEvents;
-  let onScreen = false;
-  for (; hit && !onScreen; hit = hit.parentNode ?? hit.host) onScreen = hit === el || [...(el.labels ?? [])].includes(hit);
+  const targets = [el, ...(el.labels ?? [])];
+  const around = ancestors(el);
+  const coversAll = (node) => {
+    if (around.includes(node) || !node.getBoundingClientRect) return false;
+    const box = node.getBoundingClientRect();
+    return box.left <= left && box.right >= right && box.top <= top && box.bottom >= bottom;
+  };
+  let seen = 'no';
+  if (hits.some((chain) => chain.some((node) => targets.includes(node)))) seen = 'yes';
+  else if (hits.length && !hits[0].some(coversAll)) seen = 'unsure';
 
   const styles = window.__readStyles(el);
-  return { regions, onScreen, styles, html: el.outerHTML.slice(0, 200) };
+  return { seen, styles, html: el.outerHTML.slice(0, 200) };
 }
 
 function readBlurredStyles() {

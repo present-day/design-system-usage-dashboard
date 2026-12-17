@@ -26,6 +26,8 @@ const { values } = parseArgs({
 const config = JSON.parse(await readFile(values.config, 'utf8'));
 const systems = config.systems.filter((s) => !values.only || s.id === values.only);
 if (!systems.length) throw new Error(`No system "${values.only}" in ${values.config}`);
+const catalog = values.only ? await readFile(new URL('index.json', OUT), 'utf8').then(JSON.parse, () => []) : [];
+const listed = new Set([...catalog, ...systems].map((s) => s.id));
 const browser = await playwright[values.browser].launch();
 await mkdir(OUT, { recursive: true });
 try {
@@ -38,12 +40,12 @@ try {
 } finally {
   await browser.close();
 }
-await writeFile(new URL('index.json', OUT), `${JSON.stringify(config.systems.map(({ id, name }) => ({ id, name })), null, 1)}\n`);
+await writeFile(new URL('index.json', OUT), `${JSON.stringify(config.systems.filter((s) => listed.has(s.id)).map(({ id, name }) => ({ id, name })), null, 1)}\n`);
 
 async function scan(system) {
   const entries = system.pages ?? Object.values((await getJson(new URL('index.json', system.storybook))).entries).filter((e) => e.type === 'story');
   const options = (id) => system.stories?.[id] ?? {};
-  const stories = entries.filter((e) => !options(e.id).skip).map(({ id, name, url }) => ({ id, name, ...(url ? { url } : {}) }));
+  const stories = entries.filter((e) => !options(e.id).skip).map(({ id, name, url }) => ({ id, name, ...(system.pages ? { url } : {}) }));
 
   const openers = [];
   for (const [viewport, size] of Object.entries(VIEWPORTS)) {
