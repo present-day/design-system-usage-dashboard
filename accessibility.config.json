@@ -23,6 +23,7 @@
         },
         "scrollable-region-focusable": {
           "owner": "package",
+          "sameAs": "keyboard-scroll",
           "note": "The same cause as the keyboard scrolling failure, caught by the automated rule."
         },
         "aria-dialog-name": {

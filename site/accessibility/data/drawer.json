@@ -163,7 +163,8 @@
     "message": "Element should have focusable content"
    },
    "owner": "package",
-   "note": "The same cause as the keyboard scrolling failure, caught by the automated rule."
+   "note": "The same cause as the keyboard scrolling failure, caught by the automated rule.",
+   "sameAs": "keyboard-scroll"
   },
   {
    "id": "color-contrast",
@@ -191,7 +192,8 @@
     "message": "Element has insufficient color contrast of 3.83 (foreground color: #1f1f1e, background color: #7a7a78, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
    },
    "owner": "demo",
-   "note": "These stories give the drawer no background color, so its text sits on the dimmed page. The package ships without a surface color on purpose."
+   "note": "These stories give the drawer no background color, so its text sits on the dimmed page. The package ships without a surface color on purpose.",
+   "sameAs": null
   },
   {
    "id": "aria-dialog-name",
@@ -220,7 +222,8 @@
     "message": "aria-label attribute does not exist or is empty"
    },
    "owner": "demo",
-   "note": "These stories pass no title or ariaLabel. The package supports both but doesn't warn when they're missing; a development warning would catch this for everyone who uses it."
+   "note": "These stories pass no title or ariaLabel. The package supports both but doesn't warn when they're missing; a development warning would catch this for everyone who uses it.",
+   "sameAs": null
   },
   {
    "id": "region",
@@ -246,13 +249,15 @@
     "message": "Some page content is not contained by landmarks"
    },
    "owner": "demo",
-   "note": "Demo text outside a landmark."
+   "note": "Demo text outside a landmark.",
+   "sameAs": null
   }
  ],
  "keyboard": [
   {
    "id": "focus-enters",
    "title": "Focus moves into the dialog when it opens",
+   "failure": "Focus stays behind the dialog when it opens",
    "criteria": [
     "2.4.3"
    ],
@@ -262,6 +267,7 @@
   {
    "id": "focus-stays",
    "title": "Tab stays inside while a modal dialog is open",
+   "failure": "Tab leaves a modal dialog while it is open",
    "criteria": [
     "2.4.3"
    ],
@@ -271,6 +277,7 @@
   {
    "id": "escape",
    "title": "Escape closes it",
+   "failure": "Escape does not close it",
    "criteria": [],
    "passed": 24,
    "failed": []
@@ -278,6 +285,7 @@
   {
    "id": "focus-returns",
    "title": "Focus returns to the button that opened it",
+   "failure": "Focus is lost when it closes",
    "criteria": [
     "2.4.3"
    ],
@@ -287,6 +295,7 @@
   {
    "id": "keyboard-scroll",
    "title": "Long content can be scrolled with the keyboard",
+   "failure": "Long content cannot be scrolled with the keyboard",
    "criteria": [
     "2.1.1"
    ],
@@ -299,11 +308,13 @@
     "drawer--content-scroll-always"
    ],
    "owner": "package",
-   "note": "Drawer.Scrollable never takes focus, so the arrow keys go to the drawer and not the list. Fix: make the scroll area focusable (tabindex=\"0\" with a name) when its content overflows and holds nothing focusable."
+   "note": "Drawer.Scrollable never takes focus, so the arrow keys go to the drawer and not the list. Fix: make the scroll area focusable (tabindex=\"0\" with a name) when its content overflows and holds nothing focusable.",
+   "sameAs": null
   },
   {
    "id": "arrow-keys-stay-open",
-   "title": "Reading with the arrow keys does not close it",
+   "title": "Reading with the arrow keys keeps it open",
+   "failure": "Pressing an arrow key can close it",
    "criteria": [],
    "passed": 1,
    "failed": [
@@ -313,7 +324,8 @@
     "drawer--screen"
    ],
    "owner": "package",
-   "note": "The drawer moves by native scrolling, so Up and Page Up scroll it toward closed. At the lowest stop, one press dismisses it. Fix: stop arrow keys at the lowest stop and leave dismissal to Escape."
+   "note": "The drawer moves by native scrolling, so Up and Page Up scroll it toward closed. At the lowest stop, one press dismisses it. Fix: stop arrow keys at the lowest stop and leave dismissal to Escape.",
+   "sameAs": null
   }
  ],
  "needsReview": [

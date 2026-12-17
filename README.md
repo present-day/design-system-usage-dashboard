@@ -81,6 +81,25 @@ What changes on the dashboard:
 
 Analytics exports name your teams, people's drafts and files. If the repository is public, keep imported snapshots out of it.
 
+## Accessibility checks
+
+`npm run accessibility` checks the coded side of a design system. It opens every story in a published Storybook, then writes a report to `site/accessibility/`. [See the report for our own drawer](https://present-day.github.io/design-system-usage-dashboard/accessibility/).
+
+- **Automated rules:** [axe-core](https://github.com/dequelabs/axe-core) runs on each story at phone and desktop size, in light and dark mode, against WCAG 2.2 A and AA plus good-practice rules.
+- **Keyboard:** a script presses real keys in each dialog story. It checks that focus moves in, stays in and returns, that Escape closes the dialog, and that long content scrolls.
+
+Set up `accessibility.config.json` with each library's Storybook URL, then:
+
+```sh
+npm install
+npx playwright install chromium
+npm run accessibility
+```
+
+A new failure shows as "Not reviewed yet". Work out the cause, then add a `triage` entry that says whether the `package` or the `demo` page owns it, and how to fix it. If two checks catch the same problem, point one at the other with `sameAs` so it counts once.
+
+The report isn't a conformance statement. Someone still has to test with a screen reader, at 200% zoom and on real devices. The nightly workflow doesn't run these checks; run them by hand and commit the result.
+
 ## Large and untidy files
 
 The collector never downloads a whole file in one request. It lists the pages first, then reads top-level layers 25 at a time across pages, so file size affects how long a run takes and not whether it finishes.
@@ -133,7 +152,7 @@ Values inside an instance are skipped, because they belong to the library compon
 
 ## Develop locally
 
-Requires Node 20 or newer. There are no dependencies to install.
+Requires Node 20 or newer. Only the accessibility checks need `npm install`.
 
 ```sh
 npm test                      # collector tests

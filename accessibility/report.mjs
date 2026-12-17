@@ -39,16 +39,20 @@ export function groupViolations(runs, triage = {}) {
   );
 }
 
+/** `title` names the passing result and `failure` names the problem. */
 export const KEYBOARD_CHECKS = {
-  'focus-enters': { title: 'Focus moves into the dialog when it opens', criteria: ['2.4.3'] },
-  'focus-stays': { title: 'Tab stays inside while a modal dialog is open', criteria: ['2.4.3'] },
-  escape: { title: 'Escape closes it', criteria: [] },
-  'focus-returns': { title: 'Focus returns to the button that opened it', criteria: ['2.4.3'] },
-  'keyboard-scroll': { title: 'Long content can be scrolled with the keyboard', criteria: ['2.1.1'] },
-  'arrow-keys-stay-open': { title: 'Reading with the arrow keys does not close it', criteria: [] },
+  'focus-enters': { title: 'Focus moves into the dialog when it opens', failure: 'Focus stays behind the dialog when it opens', criteria: ['2.4.3'] },
+  'focus-stays': { title: 'Tab stays inside while a modal dialog is open', failure: 'Tab leaves a modal dialog while it is open', criteria: ['2.4.3'] },
+  escape: { title: 'Escape closes it', failure: 'Escape does not close it', criteria: [] },
+  'focus-returns': { title: 'Focus returns to the button that opened it', failure: 'Focus is lost when it closes', criteria: ['2.4.3'] },
+  'keyboard-scroll': { title: 'Long content can be scrolled with the keyboard', failure: 'Long content cannot be scrolled with the keyboard', criteria: ['2.1.1'] },
+  'arrow-keys-stay-open': { title: 'Reading with the arrow keys keeps it open', failure: 'Pressing an arrow key can close it', criteria: [] },
 };
 
-/** `results` is [{ story, checks: { [id]: "pass" | "fail" | "na" } }]. */
+/**
+ * `results` is [{ story, checks: { [id]: "pass" | "fail" | "na" } }]. A triage entry's `sameAs` names the
+ * finding that shares its cause, so the page counts the problem once.
+ */
 export function groupKeyboard(results, triage = {}) {
   return Object.entries(KEYBOARD_CHECKS).map(([id, check]) => {
     const withResult = (value) => results.filter((r) => r.checks[id] === value).map((r) => r.story);
@@ -58,7 +62,8 @@ export function groupKeyboard(results, triage = {}) {
 }
 
 function triageFor(id, triage) {
-  return { owner: triage[id]?.owner ?? 'unreviewed', note: triage[id]?.note ?? '' };
+  const { owner = 'unreviewed', note = '', sameAs = null } = triage[id] ?? {};
+  return { owner, note, sameAs };
 }
 
 function addOnce(list, value) {
