@@ -262,7 +262,8 @@
     "2.4.3"
    ],
    "passed": 25,
-   "failed": []
+   "failed": [],
+   "inconclusive": []
   },
   {
    "id": "focus-stays",
@@ -272,7 +273,8 @@
     "2.4.3"
    ],
    "passed": 25,
-   "failed": []
+   "failed": [],
+   "inconclusive": []
   },
   {
    "id": "escape",
@@ -280,7 +282,8 @@
    "failure": "Escape does not close it",
    "criteria": [],
    "passed": 24,
-   "failed": []
+   "failed": [],
+   "inconclusive": []
   },
   {
    "id": "focus-returns",
@@ -290,7 +293,8 @@
     "2.4.3"
    ],
    "passed": 24,
-   "failed": []
+   "failed": [],
+   "inconclusive": []
   },
   {
    "id": "keyboard-scroll",
@@ -307,6 +311,7 @@
     "drawer--screen",
     "drawer--content-scroll-always"
    ],
+   "inconclusive": [],
    "owner": "package",
    "note": "Drawer.Scrollable never takes focus, so the arrow keys go to the drawer and not the list. Fix: make the scroll area focusable (tabindex=\"0\" with a name) when its content overflows and holds nothing focusable.",
    "sameAs": null
@@ -323,6 +328,7 @@
     "drawer--full",
     "drawer--screen"
    ],
+   "inconclusive": [],
    "owner": "package",
    "note": "The drawer moves by native scrolling, so Up and Page Up scroll it toward closed. At the lowest stop, one press dismisses it. Fix: stop arrow keys at the lowest stop and leave dismissal to Escape.",
    "sameAs": null

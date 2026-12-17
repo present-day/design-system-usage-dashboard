@@ -1,4 +1,6 @@
 const SETTLE_MS = 900;
+/** Past this many Tab stops a check reports "inconclusive" instead of guessing. */
+const MAX_TAB_STOPS = 60;
 
 const state = (page, component) =>
   page.evaluate((selector) => {
@@ -15,6 +17,19 @@ const state = (page, component) =>
       activeText: document.activeElement?.textContent?.trim().slice(0, 80) ?? '',
     };
   }, component);
+
+/** Presses Tab and reports whether focus landed somewhere new, came back around or left the component. */
+async function tab(page, component) {
+  await page.keyboard.press('Tab');
+  return page.evaluate((selector) => {
+    const active = document.activeElement;
+    if (!document.querySelector(selector)?.contains(active)) return 'left';
+    window.__tabStops ??= new Set();
+    if (window.__tabStops.has(active)) return 'cycled';
+    window.__tabStops.add(active);
+    return 'new';
+  }, component);
+}
 
 async function press(page, key) {
   await page.keyboard.press(key);
@@ -33,12 +48,9 @@ export async function checkKeyboard(openStory, { component, opener, escape = tru
   const start = await read(page);
   if (start.modal) {
     checks['focus-enters'] = start.inside ? 'pass' : 'fail';
-    let stayed = true;
-    for (let i = 0; i < 12 && stayed; i++) {
-      await page.keyboard.press('Tab');
-      stayed = (await read(page)).inside;
-    }
-    checks['focus-stays'] = stayed ? 'pass' : 'fail';
+    let move = 'new';
+    for (let i = 0; i < MAX_TAB_STOPS && move === 'new'; i++) move = await tab(page, component);
+    checks['focus-stays'] = { cycled: 'pass', left: 'fail', new: 'inconclusive' }[move];
   }
   await page.close();
 
@@ -60,7 +72,7 @@ export async function checkKeyboard(openStory, { component, opener, escape = tru
   }
 
   if (start.modal && start.overflows) {
-    checks['keyboard-scroll'] = (await canScroll(openStory, read)) ? 'pass' : 'fail';
+    checks['keyboard-scroll'] = await checkScroll(openStory, read, component);
     page = await openStory();
     await press(page, 'ArrowDown');
     await press(page, 'ArrowUp');
@@ -70,18 +82,18 @@ export async function checkKeyboard(openStory, { component, opener, escape = tru
   return checks;
 }
 
-/** Tries Down and Page Down from the starting focus, then again from each Tab stop. */
-async function canScroll(openStory, read) {
+/** Tries Down and Page Down from the starting focus, then again from every Tab stop. */
+async function checkScroll(openStory, read, component) {
   const page = await openStory();
   try {
-    for (let stop = 0; stop < 6; stop++) {
+    for (let stop = 0; stop < MAX_TAB_STOPS; stop++) {
       for (const key of ['ArrowDown', 'PageDown', 'PageDown']) {
         await press(page, key);
-        if ((await read(page)).scrolled) return true;
+        if ((await read(page)).scrolled) return 'pass';
       }
-      await page.keyboard.press('Tab');
+      if ((await tab(page, component)) !== 'new') return 'fail';
     }
-    return false;
+    return 'inconclusive';
   } finally {
     await page.close();
   }

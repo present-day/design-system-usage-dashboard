@@ -74,6 +74,20 @@ function el(tag, props = {}, ...children) {
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
+/** Report data comes from scanned pages, so only plain https links become clickable. */
+function link(href, text) {
+  return URL.parse(href)?.protocol === 'https:' ? el('a', { href }, text) : text;
+}
+
+/** Hides a finding only for the examples where the failure it duplicates is also shown. */
+function withoutDuplicates(findings) {
+  return findings.flatMap((f) => {
+    const covered = findings.find((other) => other.item.id === f.item.sameAs)?.stories ?? [];
+    const stories = f.stories.filter((id) => !covered.includes(id));
+    return stories.length ? [{ ...f, stories }] : [];
+  });
+}
+
 async function load(path) {
   const res = await fetch(path);
   if (!res.ok) throw new Error(`${path} returned ${res.status}`);
@@ -83,7 +97,7 @@ async function load(path) {
 function storyLink(report, id) {
   const story = report.stories.find((s) => s.id === id);
   const href = story?.url ?? `${report.storybook}?path=/story/${id}`;
-  return el('a', { href }, story?.name ?? id);
+  return link(href, story?.name ?? id);
 }
 
 function finding(report, item, stories) {
@@ -97,15 +111,20 @@ function finding(report, item, stories) {
       el('summary', {}, 'Where it happens'),
       el('ul', {}, ...stories.map((id) => el('li', {}, storyLink(report, id)))),
       item.example ? el('p', {}, el('code', {}, item.example.html)) : null,
-      item.helpUrl ? el('p', {}, el('a', { href: item.helpUrl }, 'About this rule')) : null));
+      item.helpUrl ? el('p', {}, link(item.helpUrl, 'About this rule')) : null));
+}
+
+function result(check) {
+  if (check.failed.length) return el('span', { className: 'fail' }, 'Fails');
+  return check.inconclusive?.length ? 'Not certain' : el('span', { className: 'pass' }, 'Passes');
 }
 
 function render(report) {
   const failedKeys = report.keyboard.filter((k) => k.failed.length);
-  const all = [
+  const all = withoutDuplicates([
     ...failedKeys.map((k) => ({ item: k, stories: k.failed })),
     ...report.violations.map((v) => ({ item: v, stories: v.stories })),
-  ].filter((f) => !f.item.sameAs);
+  ]);
   const groups = [
     ['package', 'In the package', 'These reach everyone who installs it.'],
     ['unreviewed', 'Not reviewed yet', 'A person still has to work out the cause.'],
@@ -115,9 +134,9 @@ function render(report) {
 
   $('title').textContent = report.name;
   document.title = `${report.name}: accessibility report`;
-  $('meta').textContent = `${report.version ? `Version ${report.version}. ` : ''}Checked ${report.scannedAt} with axe-core ${report.tools.axe} in ${report.tools.browser}.`;
+  $('meta').textContent = `Checked ${report.scannedAt} with axe-core ${report.tools.axe} in ${report.tools.browser}.${report.version ? ` The latest source version that day was ${report.version}; the live examples may lag behind it.` : ''}`;
 
-  const ran = report.keyboard.filter((k) => k.passed || k.failed.length);
+  const ran = report.keyboard.filter((k) => k.passed || k.failed.length || k.inconclusive?.length);
   const summary = all.length
     ? `${plural(count('package'), 'problem')} in the package and ${count('demo')} in its demo pages, across ${plural(report.stories.length, 'example')}.${count('unreviewed') ? ` ${count('unreviewed')} not reviewed yet.` : ''}`
     : `No problems found by these checks across ${plural(report.stories.length, 'example')}.`;
@@ -130,8 +149,8 @@ function render(report) {
   if (ran.length) {
     const rows = ran.map((k) => el('tr', {},
       el('th', { scope: 'row' }, k.title),
-      el('td', {}, el('span', { className: k.failed.length ? 'fail' : 'pass' }, k.failed.length ? 'Fails' : 'Passes')),
-      el('td', {}, `${k.passed} of ${k.passed + k.failed.length}`)));
+      el('td', {}, result(k)),
+      el('td', {}, `${k.passed} of ${k.passed + k.failed.length + (k.inconclusive?.length ?? 0)}`)));
     const scroller = el('div', { className: 'scroll', tabIndex: 0, role: 'region' },
       el('table', {}, el('thead', {}, el('tr', {}, ...['Check', 'Result', 'Examples that pass'].map((t) => el('th', { scope: 'col' }, t)))), el('tbody', {}, ...rows)));
     scroller.setAttribute('aria-label', 'Keyboard checks');
@@ -145,17 +164,32 @@ function render(report) {
     ...report.skipped.map((s) => `Skipped “${s.name}”: ${s.reason}`),
   ];
   sections.push(el('section', {}, el('h2', {}, 'What this does not cover'), el('ul', {}, ...limits.map((t) => el('li', {}, t)))));
-  const links = [report.source && el('a', { href: report.source }, 'Source code'), report.storybook && el('a', { href: report.storybook }, 'Live examples')].filter(Boolean);
+  const links = [report.source && link(report.source, 'Source code'), report.storybook && link(report.storybook, 'Live examples')].filter(Boolean);
   if (links.length) sections.push(el('p', {}, ...links.flatMap((l, i) => (i ? [' · ', l] : [l]))));
   $('report').replaceChildren(...sections);
 }
+
+function showError(error) {
+  $('title').textContent = 'Accessibility report';
+  $('meta').textContent = '';
+  $('report').replaceChildren(el('p', {}, `The report could not be loaded: ${error.message}`));
+}
+
+let latestRequest = 0;
 
 try {
   const systems = await load('data/index.json');
   const current = () => systems.find((s) => s.id === new URLSearchParams(location.search).get('system')) ?? systems[0];
   const show = async () => {
-    $('system').value = current().id;
-    render(await load(`data/${current().id}.json`));
+    const request = ++latestRequest;
+    const { id } = current();
+    $('system').value = id;
+    try {
+      const report = await load(`data/${id}.json`);
+      if (request === latestRequest) render(report);
+    } catch (error) {
+      if (request === latestRequest) showError(error);
+    }
   };
   $('system').append(...systems.map((s) => el('option', { value: s.id }, s.name)));
   $('picker').hidden = systems.length < 2;
@@ -166,7 +200,7 @@ try {
   addEventListener('popstate', show);
   await show();
 } catch (error) {
-  $('report').replaceChildren(el('p', {}, `The report could not be loaded: ${error.message}`));
+  showError(error);
 }
 </script>
 </body>

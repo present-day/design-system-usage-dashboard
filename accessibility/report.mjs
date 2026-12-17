@@ -50,14 +50,14 @@ export const KEYBOARD_CHECKS = {
 };
 
 /**
- * `results` is [{ story, checks: { [id]: "pass" | "fail" | "na" } }]. A triage entry's `sameAs` names the
+ * `results` is [{ story, checks: { [id]: "pass" | "fail" | "inconclusive" } }]. A triage entry's `sameAs` names the
  * finding that shares its cause, so the page counts the problem once.
  */
 export function groupKeyboard(results, triage = {}) {
   return Object.entries(KEYBOARD_CHECKS).map(([id, check]) => {
     const withResult = (value) => results.filter((r) => r.checks[id] === value).map((r) => r.story);
     const failed = withResult('fail');
-    return { id, ...check, passed: withResult('pass').length, failed, ...(failed.length ? triageFor(id, triage) : {}) };
+    return { id, ...check, passed: withResult('pass').length, failed, inconclusive: withResult('inconclusive'), ...(failed.length ? triageFor(id, triage) : {}) };
   });
 }
 
