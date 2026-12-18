@@ -16,24 +16,6 @@
         "drawer--not-dismissible": {
           "escape": false
         }
-      },
-      "triage": {
-        "aria-dialog-name": {
-          "owner": "demo",
-          "note": "These stories pass no title or ariaLabel. The package supports both but doesn't warn when they're missing; a development warning would catch this for everyone who uses it."
-        },
-        "color-contrast": {
-          "owner": "demo",
-          "note": "These stories give the drawer no background color, so its text sits on the dimmed page. The package ships without a surface color on purpose."
-        },
-        "region": {
-          "owner": "demo",
-          "note": "Demo text outside a landmark."
-        },
-        "landmark-one-main": {
-          "owner": "demo",
-          "note": "The demo page has no main landmark."
-        }
       }
     },
     {
