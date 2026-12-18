@@ -18,19 +18,6 @@
         }
       },
       "triage": {
-        "keyboard-scroll": {
-          "owner": "package",
-          "note": "Drawer.Scrollable never takes focus, so the arrow keys go to the drawer and not the list. Fix: make the scroll area focusable (tabindex=\"0\" with a name) when its content overflows and holds nothing focusable."
-        },
-        "arrow-keys-stay-open": {
-          "owner": "package",
-          "note": "The drawer moves by native scrolling, so Up and Page Up scroll it toward closed. At the lowest stop, one press dismisses it. Fix: stop arrow keys at the lowest stop and leave dismissal to Escape."
-        },
-        "scrollable-region-focusable": {
-          "owner": "package",
-          "sameAs": "keyboard-scroll",
-          "note": "The same cause as the keyboard scrolling failure, caught by the automated rule."
-        },
         "aria-dialog-name": {
           "owner": "demo",
           "note": "These stories pass no title or ariaLabel. The package supports both but doesn't warn when they're missing; a development warning would catch this for everyone who uses it."
