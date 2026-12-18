@@ -133,94 +133,7 @@
    "reason": "Opens only after its own start button, so nothing is on screen to check."
   }
  ],
- "violations": [
-  {
-   "id": "color-contrast",
-   "title": "Elements must meet minimum color contrast ratio thresholds",
-   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-   "impact": "serious",
-   "criteria": [
-    "1.4.3"
-   ],
-   "stories": [
-    "drawer--stack",
-    "drawer--content-scroll-full",
-    "drawer--content-scroll-from",
-    "drawer--content-scroll-always"
-   ],
-   "schemes": [
-    "light"
-   ],
-   "viewports": [
-    "phone",
-    "desktop"
-   ],
-   "example": {
-    "html": "<p class=\"text-sm opacity-75\">Open the next drawer on top of this one.</p>",
-    "message": "Element has insufficient color contrast of 3.83 (foreground color: #1f1f1e, background color: #7a7a78, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-   },
-   "owner": "demo",
-   "note": "These stories give the drawer no background color, so its text sits on the dimmed page. The package ships without a surface color on purpose.",
-   "sameAs": null
-  },
-  {
-   "id": "aria-dialog-name",
-   "title": "ARIA dialog and alertdialog nodes should have an accessible name",
-   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-dialog-name?application=axeAPI",
-   "impact": "serious",
-   "criteria": [],
-   "stories": [
-    "drawer--controlled-active-snap",
-    "drawer--stack",
-    "drawer--content-scroll-full",
-    "drawer--content-scroll-from",
-    "drawer--content-scroll-always",
-    "drawer--height-change"
-   ],
-   "schemes": [
-    "light",
-    "dark"
-   ],
-   "viewports": [
-    "phone",
-    "desktop"
-   ],
-   "example": {
-    "html": "<div role=\"dialog\" aria-modal=\"true\" tabindex=\"-1\" data-scroll-drawer-sheet=\"\" style=\"padding-bottom: env(safe-area-inset-bottom, 0px); height: 561px;\">",
-    "message": "aria-label attribute does not exist or is empty"
-   },
-   "owner": "demo",
-   "note": "These stories pass no title or ariaLabel. The package supports both but doesn't warn when they're missing; a development warning would catch this for everyone who uses it.",
-   "sameAs": null
-  },
-  {
-   "id": "region",
-   "title": "All page content should be contained by landmarks",
-   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
-   "impact": "moderate",
-   "criteria": [],
-   "stories": [
-    "drawer--non-modal",
-    "drawer--controlled-active-snap",
-    "drawer--height-change"
-   ],
-   "schemes": [
-    "light",
-    "dark"
-   ],
-   "viewports": [
-    "phone",
-    "desktop"
-   ],
-   "example": {
-    "html": "<p class=\"text-sm text-muted\">Page paragraph 1. Scroll the page while the drawer is open to confirm the body is not locked.</p>",
-    "message": "Some page content is not contained by landmarks"
-   },
-   "owner": "demo",
-   "note": "Demo text outside a landmark.",
-   "sameAs": null
-  }
- ],
+ "violations": [],
  "keyboard": [
   {
    "id": "focus-enters",
@@ -302,11 +215,9 @@
    "criteria": [
     "2.4.11"
    ],
-   "passed": 13,
+   "passed": 14,
    "failed": [],
-   "inconclusive": [
-    "drawer--height-change"
-   ]
+   "inconclusive": []
   }
  ],
  "needsReview": [
